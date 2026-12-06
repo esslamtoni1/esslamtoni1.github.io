@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر Toni Media — الدفع عند الاستلام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1a33;
+    --navy-2:#10254a;
+    --navy-3:#16305e;
+    --gold:#d4af37;
+    --gold-soft:#e8c96a;
+    --bg:#f4f1ea;
+    --card:#ffffff;
+    --text:#1c2430;
+    --muted:#5b6572;
+    --border:#e3ddcf;
+    --green:#1e7d4f;
+    --red:#b3261e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* ===== Header ===== */
+  header{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);
+    color:#fff;
+    text-align:center;
+    padding:34px 16px 28px;
+    border-bottom:3px solid var(--gold);
+  }
+  header .brand{
+    font-size:15px;
+    letter-spacing:4px;
+    color:var(--gold-soft);
+    font-weight:700;
+  }
+  header h1{
+    font-size:32px;
+    font-weight:900;
+    margin:4px 0 6px;
+  }
+  header h1 span{color:var(--gold)}
+  header p{color:#cfd8e6;font-size:16px}
+  .cod-badge{
+    display:inline-block;
+    margin-top:14px;
+    background:var(--gold);
+    color:var(--navy);
+    font-weight:700;
+    font-size:15px;
+    padding:6px 18px;
+    border-radius:999px;
+  }
+
+  /* ===== Sections ===== */
+  section{padding:28px 0 8px}
+  h2{
+    font-size:22px;
+    font-weight:900;
+    color:var(--navy);
+    margin-bottom:4px;
+  }
+  .section-sub{color:var(--muted);font-size:15px;margin-bottom:16px}
+
+  /* ===== Product cards ===== */
+  .products{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  @media (min-width:560px){
+    .products{grid-template-columns:1fr 1fr}
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    box-shadow:0 2px 8px rgba(10,26,51,.06);
+  }
+  .card h3{font-size:18px;font-weight:700;color:var(--navy);line-height:1.5}
+  .card .price{
+    font-size:22px;
+    font-weight:900;
+    color:var(--navy);
+  }
+  .card .price small{font-size:14px;font-weight:600;color:var(--muted)}
+  .card .price .cur{font-size:15px;font-weight:700;color:var(--gold)}
+  .order-btn{
+    margin-top:auto;
+    display:block;
+    text-align:center;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:11px 16px;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .order-btn:hover{background:var(--navy-3)}
+
+  /* ===== Order form ===== */
+  .form-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(10,26,51,.06);
+  }
+  .field{margin-bottom:14px}
+  .field label{
+    display:block;
+    font-weight:700;
+    font-size:15px;
+    color:var(--navy);
+    margin-bottom:5px;
+  }
+  .field label .req{color:var(--red)}
+  .field input,
+  .field select,
+  .field textarea{
+    width:100%;
+    font-family:inherit;
+    font-size:16px;
+    padding:11px 12px;
+    border:1px solid #cfc8b8;
+    border-radius:10px;
+    background:#fff;
+    color:var(--text);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{
+    outline:2px solid var(--gold);
+    border-color:var(--gold);
+  }
+  .field textarea{min-height:74px;resize:vertical}
+  .field .hint{font-size:13px;color:var(--muted);margin-top:4px}
+  .field .error{
+    display:none;
+    font-size:13px;
+    color:var(--red);
+    margin-top:4px;
+    font-weight:600;
+  }
+  .field.invalid input,
+  .field.invalid select,
+  .field.invalid textarea{border-color:var(--red)}
+  .field.invalid .error{display:block}
+
+  .summary{
+    background:#fbf7ea;
+    border:1px dashed var(--gold);
+    border-radius:10px;
+    padding:12px 14px;
+    margin:6px 0 14px;
+    font-size:15px;
+  }
+  .summary div{display:flex;justify-content:space-between;gap:10px}
+  .summary .total{font-weight:900;font-size:17px;color:var(--navy);border-top:1px solid var(--border);padding-top:8px;margin-top:8px}
+
+  .wa-btn{
+    width:100%;
+    background:#25d366;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    padding:14px 16px;
+    font-family:inherit;
+    font-size:18px;
+    font-weight:900;
+    cursor:pointer;
+  }
+  .wa-btn:hover{background:#1eb856}
+  .form-note{
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    margin-top:10px;
+  }
+
+  /* ===== Info boxes ===== */
+  .info-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-right:4px solid var(--gold);
+    border-radius:12px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .info-box h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .info-box ul{list-style:none}
+  .info-box li{padding:3px 0;font-size:15px}
+  .info-box li::before{
+    content:"•";
+    color:var(--gold);
+    font-weight:900;
+    display:inline-block;
+    width:14px;
+  }
+  .trust li::before{content:"✓";color:var(--green)}
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--navy);
+    color:#cfd8e6;
+    text-align:center;
+    padding:26px 16px 30px;
+    margin-top:34px;
+    border-top:3px solid var(--gold);
+  }
+  footer .brand{
+    font-size:18px;
+    letter-spacing:3px;
+    color:var(--gold-soft);
+    font-weight:700;
+  }
+  footer p{font-size:14px;margin-top:4px}
+  footer a{color:var(--gold-soft);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">TONI MEDIA</div>
+    <h1>متجر <span>Toni Media</span></h1>
+    <p>منتجات مختارة بعناية — والدفع كاش عند الاستلام، من غير أي دفع مقدّم.</p>
+    <span class="cod-badge">الدفع عند الاستلام</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== Products ===== -->
+  <section id="products">
+    <h2>منتجاتنا</h2>
+    <p class="section-sub">اختار المنتج واضغط «اطلب دلوقتي» — الطلب هيوصلك لحد البيت والدفع عند الاستلام.</p>
+    <div class="products" id="productsGrid"><!-- تُبنى بالجافاسكريبت من قائمة PRODUCTS --></div>
+  </section>
+
+  <!-- ===== Order form ===== -->
+  <section id="order">
+    <h2>اطلب دلوقتي</h2>
+    <p class="section-sub">املأ البيانات، وبعدها هنحوّلك على واتساب لتأكيد الطلب — وهنتصل بيك للتأكيد قبل الشحن.</p>
+
+    <form class="form-box" id="orderForm" novalidate>
+      <div class="field">
+        <label for="product">المنتج <span class="req">*</span></label>
+        <select id="product" required></select>
+      </div>
+
+      <div class="field">
+        <label for="quantity">الكمية <span class="req">*</span></label>
+        <input type="number" id="quantity" min="1" max="10" value="1" required>
+      </div>
+
+      <div class="field">
+        <label for="name">الاسم بالكامل <span class="req">*</span></label>
+        <input type="text" id="name" placeholder="مثال: أحمد محمد علي" required>
+        <div class="error">من فضلك اكتب الاسم بالكامل.</div>
+      </div>
+
+      <div class="field">
+        <label for="phone">رقم التليفون <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="01xxxxxxxxx" inputmode="numeric" required>
+        <div class="hint">رقم موبايل مصري من 11 رقم يبدأ بـ 01 — هنتصل بيك عليه لتأكيد الطلب.</div>
+        <div class="error">رقم التليفون غير صحيح — لازم يكون 11 رقم ويبدأ بـ 01.</div>
+      </div>
+
+      <div class="field">
+        <label for="governorate">المحافظة <span class="req">*</span></label>
+        <select id="governorate" required>
+          <option value="" selected disabled>اختار المحافظة</option>
+        </select>
+        <div class="error">من فضلك اختار المحافظة.</div>
+      </div>
+
+      <div class="field">
+        <label for="address">العنوان بالتفصيل <span class="req">*</span></label>
+        <textarea id="address" placeholder="الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة مميزة" required></textarea>
+        <div class="error">من فضلك اكتب العنوان بالتفصيل.</div>
+      </div>
+
+      <div class="summary" id="summary" aria-live="polite">
+        <div><span>سعر المنتج</span><span id="sumProduct">—</span></div>
+        <div><span>الشحن</span><span id="sumShipping">—</span></div>
+        <div class="total"><span>الإجمالي</span><span id="sumTotal">—</span></div>
+      </div>
+
+      <button type="submit" class="wa-btn">أكّد الطلب واتساب</button>
+      <p class="form-note">بالضغط على الزر، هيتفتح واتساب برسالة فيها كل تفاصيل طلبك جاهزة للإرسال.</p>
+    </form>
+  </section>
+
+  <!-- ===== Shipping ===== -->
+  <section id="shipping">
+    <h2>مصاريف الشحن</h2>
+    <p class="section-sub">الشحن بيتدفع مع المنتج عند الاستلام.</p>
+    <div class="info-box">
+      <h3>85 جنيه</h3>
+      <ul>
+        <li>القاهرة، الجيزة، الإسكندرية، ومعظم محافظات الدلتا.</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>95 جنيه</h3>
+      <ul>
+        <li>سوهاج، قنا، الأقصر، بني سويف، أسيوط، أسوان، المنيا، الفيوم، البحر الأحمر.</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>110 جنيه</h3>
+      <ul>
+        <li>الوادي الجديد، جنوب سيناء، مرسى مطروح.</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>باقي المحافظات</h3>
+      <ul>
+        <li>مصاريف الشحن تُحدد عند تأكيد الطلب.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Trust ===== -->
+  <section id="trust">
+    <h2>اطلب وانت مطمّن</h2>
+    <div class="info-box trust">
+      <ul>
+        <li>الدفع كاش عند الاستلام — مفيش دفع مقدّم.</li>
+        <li>تقدر تعاين المنتج قبل ما تدفع.</li>
+        <li>استبدال أو استرجاع خلال 14 يوم في حالة عيوب الصناعة، مع الاحتفاظ بالعبوة الأصلية.</li>
+        <li>لو رفضت الاستلام بعد المعاينة لسبب غير عيب الصناعة، بيتم تحصيل 50 جنيه مصاريف شحن.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="brand">TONI MEDIA</div>
+  <p>متجر Toni Media — الدفع عند الاستلام</p>
+  <p>للتواصل واتساب: <a href="https://wa.me/201003959762" target="_blank" rel="noopener">01003959762</a></p>
+</footer>
+
+<script>
+/* ============================================================
+   قائمة المنتجات — المصدر الوحيد للأسعار في الصفحة.
+   لإضافة منتج جديد: أضف سطرًا واحدًا هنا بالاسم والسعر،
+   وهيظهر تلقائيًا في الكروت وفي قائمة الطلب.
+   الأسعار = أسعار البيع المقترحة من صفقة (جنيه مصري).
+   ============================================================ */
+const PRODUCTS = [
+  { name: "فرشاة الأسنان الأوتوماتيكية", price: 600 },
+  { name: "شنطة الشنيور والعدة المتكاملة", price: 1250 },
+  { name: "ماكينة إزالة شعر الجسم الشاملة 4×1", price: 600 },
+  { name: "مشط فرد وتسريح الشعر الكهربائي", price: 350 },
+  { name: "دفاية الجيب الذكية مع باور بانك 2×1", price: 525 },
+  { name: "مضخة نقل السوائل والوقود", price: 300 },
+  { name: "جهاز لحام الأكياس", price: 250 },
+  { name: "تابلت التعليم للأطفال", price: 350 },
+  { name: "عرض 3 قطع فوطة استانلس", price: 150 }
+];
+
+/* المحافظات الـ 27 — مصاريف الشحن مذكورة فقط للمحافظات
+   المذكورة بالاسم في صفقة؛ أي محافظة مش في القوائم دي
+   الشحن بتاعها «يُحدد عند تأكيد الطلب» (مش بنخترع سعر). */
+const GOVERNORATES = [
+  "القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","المنوفية",
+  "القليوبية","البحيرة","الغربية","كفر الشيخ","دمياط","بورسعيد",
+  "الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط",
+  "سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد",
+  "مطروح","شمال سيناء","جنوب سيناء"
+];
+const SHIPPING = {
+  85: ["القاهرة","الجيزة","الإسكندرية"],
+  95: ["سوهاج","قنا","الأقصر","بني سويف","أسيوط","أسوان","المنيا","الفيوم","البحر الأحمر"],
+  110: ["الوادي الجديد","جنوب سيناء","مطروح"]
+};
+function shippingFor(gov){
+  for (const fee in SHIPPING){
+    if (SHIPPING[fee].includes(gov)) return Number(fee);
+  }
+  return null; // يُحدد عند تأكيد الطلب
+}
+
+const WHATSAPP_NUMBER = "201003959762"; // 01003959762
+
+/* ===== بناء كروت المنتجات وقائمة الطلب من نفس القائمة ===== */
+const grid = document.getElementById("productsGrid");
+const productSelect = document.getElementById("product");
+
+PRODUCTS.forEach((p, i) => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML =
+    "<h3>" + p.name + "</h3>" +
+    '<div class="price">' + p.price.toLocaleString("en-US") +
+    ' <span class="cur">جنيه</span></div>' +
+    '<button type="button" class="order-btn" data-index="' + i + '">اطلب دلوقتي</button>';
+  grid.appendChild(card);
+
+  const opt = document.createElement("option");
+  opt.value = i;
+  opt.textContent = p.name + " — " + p.price.toLocaleString("en-US") + " جنيه";
+  productSelect.appendChild(opt);
+});
+
+/* ملء قائمة المحافظات */
+const govSelect = document.getElementById("governorate");
+GOVERNORATES.forEach(g => {
+  const opt = document.createElement("option");
+  opt.value = g;
+  opt.textContent = g;
+  govSelect.appendChild(opt);
+});
+
+/* زر «اطلب دلوقتي»: يختار المنتج وينزل للنموذج */
+grid.addEventListener("click", function(e){
+  const btn = e.target.closest(".order-btn");
+  if (!btn) return;
+  productSelect.value = btn.getAttribute("data-index");
+  updateSummary();
+  document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("name").focus({ preventScroll: true });
+});
+
+/* ===== ملخص السعر (منتج + شحن + إجمالي) ===== */
+const qtyInput = document.getElementById("quantity");
+const sumProduct = document.getElementById("sumProduct");
+const sumShipping = document.getElementById("sumShipping");
+const sumTotal = document.getElementById("sumTotal");
+
+function fmt(n){ return n.toLocaleString("en-US") + " جنيه"; }
+
+function updateSummary(){
+  const p = PRODUCTS[Number(productSelect.value)];
+  const qty = Math.max(1, Math.min(10, parseInt(qtyInput.value, 10) || 1));
+  const gov = govSelect.value;
+  const ship = gov ? shippingFor(gov) : null;
+  const productTotal = p.price * qty;
+
+  sumProduct.textContent = fmt(productTotal) + (qty > 1 ? " (" + qty + " × " + fmt(p.price) + ")" : "");
+  sumShipping.textContent = ship === null ? "يُحدد عند تأكيد الطلب" : fmt(ship);
+  sumTotal.textContent = ship === null
+    ? fmt(productTotal) + " + الشحن يُحدد عند التأكيد"
+    : fmt(productTotal + ship);
+}
+productSelect.addEventListener("change", updateSummary);
+qtyInput.addEventListener("input", updateSummary);
+govSelect.addEventListener("change", updateSummary);
+productSelect.value = "0";
+updateSummary();
+
+/* ===== التحقق من رقم الموبايل المصري ===== */
+function normalizeDigits(s){
+  return s.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+          .replace(/[^\d]/g, "");
+}
+function validEgyptianPhone(s){
+  const d = normalizeDigits(s);
+  return /^01[0-9]{9}$/.test(d);
+}
+
+/* ===== إرسال الطلب على واتساب ===== */
+const form = document.getElementById("orderForm");
+
+function setInvalid(id, bad){
+  document.getElementById(id).closest(".field").classList.toggle("invalid", bad);
+  return !bad;
+}
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const p = PRODUCTS[Number(productSelect.value)];
+  const qty = Math.max(1, Math.min(10, parseInt(qtyInput.value, 10) || 1));
+  const name = document.getElementById("name").value.trim();
+  const phoneRaw = document.getElementById("phone").value.trim();
+  const phone = normalizeDigits(phoneRaw);
+  const gov = govSelect.value;
+  const address = document.getElementById("address").value.trim();
+  const ship = gov ? shippingFor(gov) : null;
+  const productTotal = p.price * qty;
+
+  let ok = true;
+  ok = setInvalid("name", name.length < 3) && ok;
+  ok = setInvalid("phone", !validEgyptianPhone(phoneRaw)) && ok;
+  ok = setInvalid("governorate", !gov) && ok;
+  ok = setInvalid("address", address.length < 5) && ok;
+  if (!ok) {
+    const firstBad = form.querySelector(".field.invalid");
+    if (firstBad) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const lines = [
+    "طلب جديد من متجر Toni Media",
+    "--------------------------",
+    "المنتج: " + p.name,
+    "الكمية: " + qty,
+    "سعر المنتج: " + fmt(productTotal),
+    "الشحن: " + (ship === null ? "يُحدد عند تأكيد الطلب" : fmt(ship)),
+    "الإجمالي: " + (ship === null ? fmt(productTotal) + " + الشحن يُحدد عند التأكيد" : fmt(productTotal + ship)),
+    "--------------------------",
+    "الاسم: " + name,
+    "التليفون: " + phone,
+    "المحافظة: " + gov,
+    "العنوان: " + address
+  ];
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank");
+});
+</script>
+</body>
+</html>
