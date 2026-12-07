@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NileStore — الدفع عند الاستلام | by Toni Media</title>
+<meta name="description" content="NileStore — منتجات مختارة بعناية والدفع كاش عند الاستلام. اطلب دلوقتي وهيوصلك لحد البيت.">
+<!-- Google AdSense — publisher pub-1215333245056984 (verification + Auto Ads). -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1215333245056984" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<!-- Firebase JS SDK compat v10.12.2 -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+  :root{
+    --navy:#0a1a33;
+    --navy-2:#10254a;
+    --navy-3:#16305e;
+    --gold:#d4af37;
+    --gold-soft:#e8c96a;
+    --bg:#f4f1ea;
+    --card:#ffffff;
+    --text:#1c2430;
+    --muted:#5b6572;
+    --border:#e3ddcf;
+    --green:#1e7d4f;
+    --red:#b3261e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* ===== Header ===== */
+  header{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);
+    color:#fff;
+    text-align:center;
+    padding:34px 16px 28px;
+    border-bottom:3px solid var(--gold);
+  }
+  header .brand{
+    font-size:15px;
+    letter-spacing:4px;
+    color:var(--gold-soft);
+    font-weight:700;
+  }
+  header h1{
+    font-size:38px;
+    font-weight:900;
+    margin:4px 0 2px;
+  }
+  header h1 span{color:var(--gold)}
+  header .byline{font-size:14px;color:#cfd8e6}
+  header p{color:#cfd8e6;font-size:16px;margin-top:6px}
+  .cod-badge{
+    display:inline-block;
+    margin-top:14px;
+    background:var(--gold);
+    color:var(--navy);
+    font-weight:700;
+    font-size:15px;
+    padding:6px 18px;
+    border-radius:999px;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    background:var(--navy-2);
+    color:#fff;
+    text-align:center;
+    padding:20px 16px;
+    border-bottom:3px solid var(--gold);
+  }
+  .hero p{font-size:16px;color:#e8ecf3}
+  .hero p strong{color:var(--gold-soft)}
+  .hero .hero-note{font-size:14px;color:#cfd8e6;margin-top:4px}
+
+  /* ===== Sections ===== */
+  section{padding:28px 0 8px}
+  h2{
+    font-size:22px;
+    font-weight:900;
+    color:var(--navy);
+    margin-bottom:4px;
+  }
+  .section-sub{color:var(--muted);font-size:15px;margin-bottom:16px}
+
+  /* ===== Section chips ===== */
+  .chips{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:2px 0 12px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .chip{
+    white-space:nowrap;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    color:var(--navy);
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:7px 14px;
+    cursor:pointer;
+  }
+  .chip.active{
+    background:var(--navy);
+    color:#fff;
+    border-color:var(--navy);
+  }
+
+  /* ===== Product cards — EXACTLY 2 columns on every screen ===== */
+  .products{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    box-shadow:0 2px 8px rgba(10,26,51,.06);
+  }
+  .card .pimg{
+    width:82%;
+    margin:0 auto;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:10px;
+    display:block;
+    background:#efece4;
+    cursor:pointer;
+  }
+  .card h3{
+    font-size:14px;
+    font-weight:700;
+    color:var(--navy);
+    line-height:1.5;
+    cursor:pointer;
+  }
+  .card .sec{
+    font-size:12px;
+    color:var(--muted);
+  }
+  .card .price{
+    font-size:17px;
+    font-weight:900;
+    color:var(--navy);
+  }
+  .card .price small{font-size:13px;font-weight:600;color:var(--muted)}
+  .card .price .cur{font-size:13px;font-weight:700;color:var(--gold)}
+  .order-btn{
+    margin-top:auto;
+    display:block;
+    text-align:center;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:9px 8px;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .order-btn:hover{background:var(--navy-3)}
+  .compare-btn{
+    display:block;
+    text-align:center;
+    background:#fff;
+    color:var(--navy);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:6px 8px;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .compare-btn.on{
+    background:#fbf7ea;
+    border-color:var(--gold);
+    color:var(--navy);
+  }
+
+  /* ===== Horizontal rows (featured / best sellers) ===== */
+  .hrow{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding-bottom:10px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .hrow .card{
+    min-width:160px;
+    max-width:180px;
+    flex:0 0 160px;
+  }
+  .rank-badge{
+    display:inline-block;
+    background:var(--gold);
+    color:var(--navy);
+    font-size:12px;
+    font-weight:900;
+    border-radius:999px;
+    padding:1px 10px;
+  }
+
+  /* ===== Search + sort ===== */
+  .search-row{display:flex;gap:8px;margin-bottom:10px}
+  .search-box{flex:1}
+  .search-box input{
+    width:100%;
+    font-family:inherit;
+    font-size:16px;
+    padding:12px 14px;
+    border:1px solid #cfc8b8;
+    border-radius:12px;
+    background:#fff;
+    color:var(--text);
+  }
+  .search-box input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .sort-box select{
+    font-family:inherit;
+    font-size:15px;
+    font-weight:700;
+    color:var(--navy);
+    padding:12px 10px;
+    border:1px solid #cfc8b8;
+    border-radius:12px;
+    background:#fff;
+  }
+  .sort-box select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .product-count{font-size:14px;color:var(--muted);margin-bottom:14px}
+  .no-results{
+    grid-column:1/-1;
+    text-align:center;
+    color:var(--muted);
+    font-size:16px;
+    padding:26px 10px;
+  }
+
+  /* ===== Loading / error states ===== */
+  .state-box{
+    grid-column:1/-1;
+    text-align:center;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:30px 16px;
+    font-size:16px;
+    color:var(--muted);
+  }
+  .state-box .retry-btn{
+    display:inline-block;
+    margin-top:14px;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:10px 22px;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  /* ===== Order form ===== */
+  .form-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(10,26,51,.06);
+  }
+  .field{margin-bottom:14px}
+  .field label{
+    display:block;
+    font-weight:700;
+    font-size:15px;
+    color:var(--navy);
+    margin-bottom:5px;
+  }
+  .field label .req{color:var(--red)}
+  .field input,
+  .field select,
+  .field textarea{
+    width:100%;
+    font-family:inherit;
+    font-size:16px;
+    padding:11px 12px;
+    border:1px solid #cfc8b8;
+    border-radius:10px;
+    background:#fff;
+    color:var(--text);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{
+    outline:2px solid var(--gold);
+    border-color:var(--gold);
+  }
+  .field textarea{min-height:74px;resize:vertical}
+  .field .hint{font-size:13px;color:var(--muted);margin-top:4px}
+  .field .error{
+    display:none;
+    font-size:13px;
+    color:var(--red);
+    margin-top:4px;
+    font-weight:600;
+  }
+  .field.invalid input,
+  .field.invalid select,
+  .field.invalid textarea{border-color:var(--red)}
+  .field.invalid .error{display:block}
+
+  .summary{
+    background:#fbf7ea;
+    border:1px dashed var(--gold);
+    border-radius:10px;
+    padding:12px 14px;
+    margin:6px 0 14px;
+    font-size:15px;
+  }
+  .summary div{display:flex;justify-content:space-between;gap:10px}
+  .summary .total{font-weight:900;font-size:17px;color:var(--navy);border-top:1px solid var(--border);padding-top:8px;margin-top:8px}
+
+  .wa-btn{
+    width:100%;
+    background:#25d366;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    padding:14px 16px;
+    font-family:inherit;
+    font-size:18px;
+    font-weight:900;
+    cursor:pointer;
+  }
+  .wa-btn:hover{background:#1eb856}
+  .form-note{
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    margin-top:10px;
+  }
+  .success-box{
+    display:none;
+    background:#eaf7ef;
+    border:1px solid var(--green);
+    border-radius:12px;
+    padding:16px 18px;
+    margin-bottom:14px;
+    font-size:16px;
+    color:var(--text);
+  }
+  .success-box.show{display:block}
+  .success-box strong{color:var(--green)}
+  .success-box .order-code{
+    font-size:20px;
+    font-weight:900;
+    color:var(--navy);
+  }
+
+  /* ===== Info boxes ===== */
+  .info-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-right:4px solid var(--gold);
+    border-radius:12px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .info-box h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .info-box ul{list-style:none}
+  .info-box li{padding:3px 0;font-size:15px}
+  .info-box li::before{
+    content:"•";
+    color:var(--gold);
+    font-weight:900;
+    display:inline-block;
+    width:14px;
+  }
+  .trust li::before{content:"✓";color:var(--green)}
+
+  /* ===== Compare floating bar ===== */
+  .compare-bar{
+    display:none;
+    position:fixed;
+    bottom:12px;
+    left:12px;
+    right:12px;
+    max-width:736px;
+    margin:0 auto;
+    background:var(--navy);
+    color:#fff;
+    border-radius:14px;
+    padding:12px 14px;
+    z-index:60;
+    box-shadow:0 6px 20px rgba(10,26,51,.35);
+  }
+  .compare-bar.show{display:flex;align-items:center;gap:10px}
+  .compare-bar .cb-label{flex:1;font-weight:700;font-size:15px}
+  .compare-bar button{
+    font-family:inherit;
+    font-size:15px;
+    font-weight:700;
+    border:none;
+    border-radius:10px;
+    padding:9px 16px;
+    cursor:pointer;
+  }
+  .compare-bar .cb-go{background:var(--gold);color:var(--navy)}
+  .compare-bar .cb-clear{background:transparent;color:#cfd8e6;border:1px solid #cfd8e6}
+
+  /* ===== Modals ===== */
+  .modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:rgba(10,26,51,.65);
+    z-index:80;
+    overflow-y:auto;
+    padding:20px 12px;
+  }
+  .modal.open{display:block}
+  .modal-box{
+    background:#fff;
+    max-width:520px;
+    margin:30px auto;
+    border-radius:16px;
+    padding:20px;
+    position:relative;
+  }
+  .modal-close{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:#f4f1ea;
+    border:1px solid var(--border);
+    border-radius:50%;
+    width:34px;
+    height:34px;
+    font-size:18px;
+    font-weight:900;
+    color:var(--navy);
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .qv-img{
+    width:100%;
+    max-width:320px;
+    margin:0 auto 12px;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:12px;
+    display:block;
+    background:#efece4;
+  }
+  .qv-name{font-size:20px;font-weight:900;color:var(--navy);line-height:1.5}
+  .qv-sec{font-size:14px;color:var(--muted);margin:4px 0}
+  .qv-price{font-size:24px;font-weight:900;color:var(--navy);margin:6px 0 12px}
+  .qv-price .cur{font-size:15px;font-weight:700;color:var(--gold)}
+  .qv-row{display:flex;gap:10px;align-items:flex-end}
+  .qv-row .field{flex:1;margin-bottom:0}
+  .compare-cols{display:flex;gap:10px;overflow-x:auto}
+  .compare-col{
+    flex:1;
+    min-width:150px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:10px;
+    text-align:center;
+  }
+  .compare-col img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:10px;
+    display:block;
+    background:#efece4;
+  }
+  .compare-col h4{font-size:14px;font-weight:700;color:var(--navy);margin:8px 0 4px;line-height:1.5}
+  .compare-col .cprice{font-size:17px;font-weight:900;color:var(--navy)}
+  .compare-col .csec{font-size:13px;color:var(--muted)}
+  .compare-col .cremove{
+    margin-top:8px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:5px 12px;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    color:var(--red);
+    cursor:pointer;
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--navy);
+    color:#cfd8e6;
+    text-align:center;
+    padding:26px 16px 90px;
+    margin-top:34px;
+    border-top:3px solid var(--gold);
+  }
+  footer .brand{
+    font-size:18px;
+    letter-spacing:3px;
+    color:var(--gold-soft);
+    font-weight:700;
+  }
+  footer p{font-size:14px;margin-top:4px}
+  footer a{color:var(--gold-soft);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">TONI MEDIA</div>
+    <h1>Nile<span>Store</span></h1>
+    <div class="byline">by Toni Media</div>
+    <p>منتجات مختارة بعناية — والدفع كاش عند الاستلام، من غير أي دفع مقدّم.</p>
+    <span class="cod-badge">الدفع عند الاستلام</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p><strong>اطلب دلوقتي — وادفع لما تستلم.</strong></p>
+    <p class="hero-note">شحن لكل محافظات مصر • عاين المنتج قبل ما تدفع • استرجاع خلال 14 يوم لعيوب الصناعة</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== Featured ===== -->
+  <section id="featuredSection" style="display:none">
+    <h2>مختارات NileStore</h2>
+    <p class="section-sub">منتجات مختارة ليك بعناية.</p>
+    <div class="hrow" id="featuredRow"></div>
+  </section>
+
+  <!-- ===== Best sellers (order-driven only) ===== -->
+  <section id="bestSection" style="display:none">
+    <h2>الأكثر مبيعاً</h2>
+    <p class="section-sub">المنتجات اللي عملائنا طلبوها أكتر.</p>
+    <div class="hrow" id="bestRow"></div>
+  </section>
+
+  <!-- ===== Products ===== -->
+  <section id="products">
+    <h2>منتجاتنا</h2>
+    <p class="section-sub">اختار المنتج واضغط «اطلب دلوقتي» — الطلب هيوصلك لحد البيت والدفع عند الاستلام.</p>
+    <div class="chips" id="sectionChips"></div>
+    <div class="search-row">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="ابحث عن منتج… مثال: فرشاة، موبايل، مساج" aria-label="ابحث عن منتج">
+      </div>
+      <div class="sort-box">
+        <select id="sortSelect" aria-label="ترتيب المنتجات">
+          <option value="newest" selected>الأحدث</option>
+          <option value="price-asc">الأقل سعراً</option>
+          <option value="price-desc">الأعلى سعراً</option>
+          <option value="name">الاسم (أ–ي)</option>
+        </select>
+      </div>
+    </div>
+    <p class="product-count" id="productCount"></p>
+    <div class="products" id="productsGrid">
+      <div class="state-box" id="loadingState">جارٍ تحميل المنتجات…</div>
+    </div>
+  </section>
+
+  <!-- ===== Order form ===== -->
+  <section id="order">
+    <h2>اطلب دلوقتي</h2>
+    <p class="section-sub">املأ البيانات، وبعدها هنحوّلك على واتساب لتأكيد الطلب — وهنتصل بيك للتأكيد قبل الشحن.</p>
+
+    <div class="success-box" id="orderSuccess" role="status"></div>
+
+    <form class="form-box" id="orderForm" novalidate>
+      <div class="field">
+        <label for="product">المنتج <span class="req">*</span></label>
+        <select id="product" required></select>
+      </div>
+
+      <div class="field">
+        <label for="quantity">الكمية <span class="req">*</span></label>
+        <input type="number" id="quantity" min="1" max="10" value="1" required>
+      </div>
+
+      <div class="field">
+        <label for="name">الاسم بالكامل <span class="req">*</span></label>
+        <input type="text" id="name" placeholder="مثال: أحمد محمد علي" required>
+        <div class="error">من فضلك اكتب الاسم بالكامل.</div>
+      </div>
+
+      <div class="field">
+        <label for="phone">رقم التليفون <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="01xxxxxxxxx" inputmode="numeric" required>
+        <div class="hint">رقم موبايل مصري من 11 رقم يبدأ بـ 01 — هنتصل بيك عليه لتأكيد الطلب.</div>
+        <div class="error">رقم التليفون غير صحيح — لازم يكون 11 رقم ويبدأ بـ 01.</div>
+      </div>
+
+      <div class="field">
+        <label for="governorate">المحافظة <span class="req">*</span></label>
+        <select id="governorate" required>
+          <option value="" selected disabled>اختار المحافظة</option>
+        </select>
+        <div class="error">من فضلك اختار المحافظة.</div>
+      </div>
+
+      <div class="field">
+        <label for="address">العنوان بالتفصيل <span class="req">*</span></label>
+        <textarea id="address" placeholder="الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة مميزة" required></textarea>
+        <div class="error">من فضلك اكتب العنوان بالتفصيل.</div>
+      </div>
+
+      <div class="summary" id="summary" aria-live="polite">
+        <div><span>سعر المنتج</span><span id="sumProduct">—</span></div>
+        <div><span>الشحن</span><span id="sumShipping">—</span></div>
+        <div class="total"><span>الإجمالي</span><span id="sumTotal">—</span></div>
+      </div>
+
+      <button type="submit" class="wa-btn">أكّد الطلب واتساب</button>
+      <p class="form-note">بالضغط على الزر، هيتفتح واتساب برسالة فيها كل تفاصيل طلبك جاهزة للإرسال.</p>
+    </form>
+  </section>
+
+  <!-- ===== Shipping ===== -->
+  <section id="shipping">
+    <h2>مصاريف الشحن</h2>
+    <p class="section-sub">الشحن بيتدفع مع المنتج عند الاستلام.</p>
+    <div class="info-box">
+      <h3>85 جنيه</h3>
+      <ul>
+        <li>القاهرة، الجيزة، الإسكندرية، ومعظم محافظات الدلتا.</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>95 جنيه</h3>
+      <ul>
+        <li>سوهاج، قنا، الأقصر، بني سويف، أسيوط، أسوان، المنيا، الفيوم، البحر الأحمر.</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>110 جنيه</h3>
+      <ul>
+        <li>الوادي الجديد، جنوب سيناء، مرسى مطروح.</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>باقي المحافظات</h3>
+      <ul>
+        <li>مصاريف الشحن تُحدد عند تأكيد الطلب.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Trust ===== -->
+  <section id="trust">
+    <h2>اطلب وانت مطمّن</h2>
+    <div class="info-box trust">
+      <ul>
+        <li>الدفع كاش عند الاستلام — مفيش دفع مقدّم.</li>
+        <li>تقدر تعاين المنتج قبل ما تدفع.</li>
+        <li>استبدال أو استرجاع خلال 14 يوم في حالة عيوب الصناعة، مع الاحتفاظ بالعبوة الأصلية.</li>
+        <li>لو رفضت الاستلام بعد المعاينة لسبب غير عيب الصناعة، بيتم تحصيل 50 جنيه مصاريف شحن.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="brand">NILESTORE</div>
+  <p>NileStore — by Toni Media — الدفع عند الاستلام</p>
+  <p>للتواصل واتساب: <a href="https://wa.me/201003959762" target="_blank" rel="noopener">01003959762</a></p>
+</footer>
+
+<!-- ===== Compare floating bar ===== -->
+<div class="compare-bar" id="compareBar">
+  <span class="cb-label" id="compareLabel">مقارنة (0)</span>
+  <button type="button" class="cb-clear" id="compareClear">مسح</button>
+  <button type="button" class="cb-go" id="compareGo">قارن</button>
+</div>
+
+<!-- ===== Quick view modal ===== -->
+<div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-label="عرض سريع للمنتج">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="qvClose" aria-label="إغلاق">×</button>
+    <div id="qvContent"></div>
+  </div>
+</div>
+
+<!-- ===== Compare modal ===== -->
+<div class="modal" id="compareModal" role="dialog" aria-modal="true" aria-label="مقارنة المنتجات">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="cmpClose" aria-label="إغلاق">×</button>
+    <h2>مقارنة المنتجات</h2>
+    <div class="compare-cols" id="compareCols"></div>
+    <p style="margin-top:14px;text-align:center">
+      <button type="button" class="compare-btn" id="cmpClearAll" style="display:inline-block;padding:8px 22px">مسح المقارنة</button>
+    </p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   NileStore — storefront reading live data from Firestore
+   (project ayez-sanayiey):
+   - nilestore_products  (docs keyed by catalog id as string)
+   - nilestore_orders    (order docs created by the form)
+   - nilestore_settings  (doc "store": whatsapp + shipping + sections)
+   Only published products with a price are shown.
+   ============================================================ */
+
+/* ---------- Firebase ---------- */
+var firebaseConfig = {
+  apiKey: "AIzaSyB6R8AnesEXPG6xsLT3SPMDa1oBn7A2k4c",
+  authDomain: "ayez-sanayiey.firebaseapp.com",
+  projectId: "ayez-sanayiey",
+  storageBucket: "ayez-sanayiey.firebasestorage.app",
+  messagingSenderId: "1098138727446",
+  appId: "1:1098138727446:web:0b89df8c50dad487143137"
+};
+firebase.initializeApp(firebaseConfig);
+var db = firebase.firestore();
+
+/* ---------- Fallbacks (used if nilestore_settings/store is missing) ---------- */
+var FALLBACK_SECTIONS = [
+  "العناية الشخصية والتجميل",
+  "الصحة والعافية",
+  "المطبخ",
+  "المنزل والتنظيف",
+  "الأطفال والألعاب",
+  "إلكترونيات وموبايل",
+  "السيارات",
+  "أدوات وصيانة",
+  "ملابس وأحذية وإكسسوارات",
+  "الرياضة واللياقة",
+  "أخرى"
+];
+var FALLBACK_WHATSAPP = "201003959762"; // 01003959762
+var FALLBACK_SHIPPING = { t1: 85, t2: 95, t3: 110 };
+
+/* المحافظات الـ 27 — نفس القائمة بالظبط من المتجر الحالي */
+var GOVERNORATES = [
+  "القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","المنوفية",
+  "القليوبية","البحيرة","الغربية","كفر الشيخ","دمياط","بورسعيد",
+  "الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط",
+  "سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد",
+  "مطروح","شمال سيناء","جنوب سيناء"
+];
+/* خريطة المحافظة ← شريحة الشحن — نفس shippingFor() من المتجر الحالي بالظبط.
+   t1 = 85: القاهرة، الجيزة، الإسكندرية فقط في الكود؛ باقي محافظات
+   الدلتا ترجع null (الشحن «يُحدد عند تأكيد الطلب»). */
+var SHIPPING_TIERS = {
+  t1: ["القاهرة","الجيزة","الإسكندرية"],
+  t2: ["سوهاج","قنا","الأقصر","بني سويف","أسيوط","أسوان","المنيا","الفيوم","البحر الأحمر"],
+  t3: ["الوادي الجديد","جنوب سيناء","مطروح"]
+};
+function shippingFor(gov, rates){
+  if (!gov) return null;
+  if (SHIPPING_TIERS.t1.indexOf(gov) !== -1) return rates.t1;
+  if (SHIPPING_TIERS.t2.indexOf(gov) !== -1) return rates.t2;
+  if (SHIPPING_TIERS.t3.indexOf(gov) !== -1) return rates.t3;
+  return null; // يُحدد عند تأكيد الطلب
+}
+
+var WHATSAPP_NUMBER = FALLBACK_WHATSAPP;
+var SHIP_RATES = FALLBACK_SHIPPING;
+
+/* ---------- State ---------- */
+var allProducts = [];       /* published products with a price only */
+var productById = {};       /* String(id) -> product */
+var sectionsList = FALLBACK_SECTIONS.slice();
+var activeSection = "all";
+var searchQuery = "";
+var sortMode = "newest";
+var compareIds = [];        /* product ids (numbers), max 3 */
+var bestSellers = [];       /* [{product, sold}] order-driven only */
+
+/* ---------- DOM ---------- */
+var grid = document.getElementById("productsGrid");
+var productCount = document.getElementById("productCount");
+var productSelect = document.getElementById("product");
+var searchInput = document.getElementById("searchInput");
+var sortSelect = document.getElementById("sortSelect");
+var chipsWrap = document.getElementById("sectionChips");
+var govSelect = document.getElementById("governorate");
+var qtyInput = document.getElementById("quantity");
+var sumProduct = document.getElementById("sumProduct");
+var sumShipping = document.getElementById("sumShipping");
+var sumTotal = document.getElementById("sumTotal");
+var form = document.getElementById("orderForm");
+var successBox = document.getElementById("orderSuccess");
+
+/* ---------- Helpers (copied from the current store) ---------- */
+/* تطبيع عربي بسيط للبحث: أ/إ/آ ← ا، ى ← ي، ة ← ه */
+function norm(s){ return String(s || "").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").trim(); }
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function escAttr(s){ return esc(s); }
+
+function fmt(n){ return Number(n).toLocaleString("en-US") + " جنيه"; }
+function fmtPrice(n){ return Number(n).toLocaleString("en-US"); }
+
+function normalizeDigits(s){
+  return String(s || "").replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+          .replace(/[^\d]/g, "");
+}
+function validEgyptianPhone(s){
+  var d = normalizeDigits(s);
+  return /^01[0-9]{9}$/.test(d);
+}
+
+/* ---------- Loading ---------- */
+function showLoadError(){
+  grid.innerHTML = '<div class="state-box">حصلت مشكلة في تحميل المنتجات — اتأكد من النت وحاول تاني.' +
+    '<br><button type="button" class="retry-btn" id="retryBtn">حاول تاني</button></div>';
+  productCount.textContent = "";
+  var btn = document.getElementById("retryBtn");
+  if (btn) btn.addEventListener("click", loadStore);
+}
+
+function loadStore(){
+  grid.innerHTML = '<div class="state-box" id="loadingState">جارٍ تحميل المنتجات…</div>';
+  productCount.textContent = "";
+  return firebase.auth().signInAnonymously()
+    .then(function(){
+      return Promise.all([
+        db.collection("nilestore_settings").doc("store").get(),
+        db.collection("nilestore_products").get(),
+        db.collection("nilestore_orders").get()
+      ]);
+    })
+    .then(function(results){
+      var settingsSnap = results[0];
+      var productsSnap = results[1];
+      var ordersSnap = results[2];
+
+      /* Settings (with fallbacks) */
+      if (settingsSnap.exists){
+        var s = settingsSnap.data() || {};
+        if (s.whatsapp) WHATSAPP_NUMBER = String(s.whatsapp);
+        if (s.shipping){
+          SHIP_RATES = {
+            t1: (s.shipping.t1 != null ? s.shipping.t1 : 85),
+            t2: (s.shipping.t2 != null ? s.shipping.t2 : 95),
+            t3: (s.shipping.t3 != null ? s.shipping.t3 : 110)
+          };
+        }
+        if (s.sections && s.sections.length) sectionsList = s.sections.slice();
+      }
+
+      /* Products: only published with a price */
+      allProducts = [];
+      productById = {};
+      productsSnap.forEach(function(doc){
+        var d = doc.data() || {};
+        if (d.published !== true) return;
+        if (d.price == null || isNaN(Number(d.price))) return;
+        var p = {
+          id: (d.id != null ? d.id : Number(doc.id)),
+          name: d.name || "",
+          price: Number(d.price),
+          imageUrl: d.imageUrl || null,
+          section: d.section || "",
+          featured: d.featured === true
+        };
+        allProducts.push(p);
+        productById[String(p.id)] = p;
+      });
+
+      /* Best sellers: aggregate orders only, exclude cancelled */
+      var soldById = {};
+      ordersSnap.forEach(function(doc){
+        var o = doc.data() || {};
+        if (o.status === "cancelled") return;
+        var items = o.items || [];
+        items.forEach(function(it){
+          var pid = String(it.productId);
+          var q = Number(it.qty) || 0;
+          if (q > 0) soldById[pid] = (soldById[pid] || 0) + q;
+        });
+      });
+      bestSellers = [];
+      Object.keys(soldById).forEach(function(pid){
+        var p = productById[pid];
+        if (p) bestSellers.push({ product: p, sold: soldById[pid] });
+      });
+      bestSellers.sort(function(a, b){ return b.sold - a.sold; });
+      bestSellers = bestSellers.slice(0, 10);
+
+      renderChips();
+      renderFeatured();
+      renderBestSellers();
+      buildProductOptions();
+      renderGrid();
+      updateSummary();
+    })
+    .catch(function(err){
+      showLoadError();
+    });
+}
+
+/* ---------- Sections chips ---------- */
+function renderChips(){
+  chipsWrap.innerHTML = "";
+  var allChip = document.createElement("button");
+  allChip.type = "button";
+  allChip.className = "chip" + (activeSection === "all" ? " active" : "");
+  allChip.textContent = "الكل";
+  allChip.setAttribute("data-section", "all");
+  chipsWrap.appendChild(allChip);
+  sectionsList.forEach(function(sec){
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip" + (activeSection === sec ? " active" : "");
+    chip.textContent = sec;
+    chip.setAttribute("data-section", sec);
+    chipsWrap.appendChild(chip);
+  });
+}
+chipsWrap.addEventListener("click", function(e){
+  var chip = e.target.closest(".chip");
+  if (!chip) return;
+  activeSection = chip.getAttribute("data-section");
+  renderChips();
+  renderGrid();
+});
+
+/* ---------- Card HTML ---------- */
+function cardHTML(p, badge){
+  var img = p.imageUrl
+    ? '<img class="pimg" loading="lazy" src="' + escAttr(p.imageUrl) + '" alt="' + escAttr(p.name) + '" width="1080" height="1080">'
+    : "";
+  var sec = p.section ? '<div class="sec">' + esc(p.section) + '</div>' : "";
+  var badgeHtml = badge ? '<div><span class="rank-badge">' + esc(badge) + '</span></div>' : "";
+  var inCompare = compareIds.indexOf(p.id) !== -1;
+  return img +
+    badgeHtml +
+    "<h3>" + esc(p.name) + "</h3>" +
+    sec +
+    '<div class="price">' + fmtPrice(p.price) + ' <span class="cur">جنيه</span></div>' +
+    '<button type="button" class="order-btn" data-order-id="' + p.id + '">اطلب دلوقتي</button>' +
+    '<button type="button" class="compare-btn' + (inCompare ? " on" : "") + '" data-compare-id="' + p.id + '">' +
+    (inCompare ? "✓ في المقارنة" : "قارن") + '</button>';
+}
+
+function makeCard(p, badge){
+  var card = document.createElement("article");
+  card.className = "card";
+  card.setAttribute("data-product-id", p.id);
+  card.innerHTML = cardHTML(p, badge);
+  return card;
+}
+
+/* ---------- Featured row ---------- */
+function renderFeatured(){
+  var wrap = document.getElementById("featuredSection");
+  var row = document.getElementById("featuredRow");
+  var featured = allProducts.filter(function(p){ return p.featured === true; });
+  if (!featured.length){
+    wrap.style.display = "none";
+    row.innerHTML = "";
+    return;
+  }
+  wrap.style.display = "";
+  row.innerHTML = "";
+  featured.forEach(function(p){ row.appendChild(makeCard(p, null)); });
+}
+
+/* ---------- Best sellers row (order-driven only; hidden when no orders) ---------- */
+function renderBestSellers(){
+  var wrap = document.getElementById("bestSection");
+  var row = document.getElementById("bestRow");
+  if (!bestSellers.length){
+    wrap.style.display = "none";
+    row.innerHTML = "";
+    return;
+  }
+  wrap.style.display = "";
+  row.innerHTML = "";
+  bestSellers.forEach(function(entry, i){
+    row.appendChild(makeCard(entry.product, "الأكثر مبيعاً #" + (i + 1)));
+  });
+}
+
+/* ---------- Grid: filter + search + sort ---------- */
+function getFiltered(){
+  var q = norm(searchQuery);
+  var list = allProducts.filter(function(p){
+    if (activeSection !== "all" && p.section !== activeSection) return false;
+    if (q && norm(p.name).indexOf(q) === -1) return false;
+    return true;
+  });
+  if (sortMode === "price-asc"){
+    list.sort(function(a, b){ return a.price - b.price; });
+  } else if (sortMode === "price-desc"){
+    list.sort(function(a, b){ return b.price - a.price; });
+  } else if (sortMode === "name"){
+    list.sort(function(a, b){ return String(a.name).localeCompare(String(b.name), "ar"); });
+  } else {
+    /* newest = id descending */
+    list.sort(function(a, b){ return b.id - a.id; });
+  }
+  return list;
+}
+
+function renderGrid(){
+  var list = getFiltered();
+  grid.innerHTML = "";
+  if (!list.length){
+    grid.innerHTML = allProducts.length === 0
+      ? '<p class="no-results">لسه مفيش منتجات معروضة — تابعنا قريب.</p>'
+      : '<p class="no-results">مفيش منتج بالاسم ده — جرّب كلمة تانية.</p>';
+  } else {
+    list.forEach(function(p){ grid.appendChild(makeCard(p, null)); });
+  }
+  productCount.textContent = "عرض " + list.length.toLocaleString("en-US") +
+    " منتج من " + allProducts.length.toLocaleString("en-US");
+}
+
+searchInput.addEventListener("input", function(){
+  searchQuery = searchInput.value;
+  renderGrid();
+});
+sortSelect.addEventListener("change", function(){
+  sortMode = sortSelect.value;
+  renderGrid();
+});
+
+/* ---------- Card clicks: order / compare / quick view ---------- */
+function handleCardClick(e){
+  var orderBtn = e.target.closest(".order-btn");
+  if (orderBtn){
+    var pid = orderBtn.getAttribute("data-order-id");
+    selectProductForOrder(pid, 1);
+    return;
+  }
+  var cmpBtn = e.target.closest(".compare-btn");
+  if (cmpBtn){
+    toggleCompare(Number(cmpBtn.getAttribute("data-compare-id")));
+    return;
+  }
+  var card = e.target.closest(".card");
+  if (!card) return;
+  var img = e.target.closest(".pimg");
+  var title = e.target.closest("h3");
+  if (img || title){
+    openQuickView(Number(card.getAttribute("data-product-id")));
+  }
+}
+grid.addEventListener("click", handleCardClick);
+document.getElementById("featuredRow").addEventListener("click", handleCardClick);
+document.getElementById("bestRow").addEventListener("click", handleCardClick);
+
+function selectProductForOrder(pid, qty){
+  productSelect.value = String(pid);
+  if (qty) qtyInput.value = qty;
+  updateSummary();
+  document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("name").focus({ preventScroll: true });
+}
+
+/* ---------- Compare ---------- */
+function toggleCompare(id){
+  var i = compareIds.indexOf(id);
+  if (i !== -1){
+    compareIds.splice(i, 1);
+  } else {
+    if (compareIds.length >= 3) return;
+    compareIds.push(id);
+  }
+  updateCompareBar();
+  renderGrid();
+  renderFeatured();
+  renderBestSellers();
+}
+
+function updateCompareBar(){
+  var bar = document.getElementById("compareBar");
+  var label = document.getElementById("compareLabel");
+  if (!compareIds.length){
+    bar.classList.remove("show");
+    return;
+  }
+  label.textContent = "مقارنة (" + compareIds.length + ")";
+  document.getElementById("compareGo").textContent = "قارن (" + compareIds.length + ")";
+  bar.classList.add("show");
+}
+
+document.getElementById("compareClear").addEventListener("click", function(){
+  compareIds = [];
+  updateCompareBar();
+  renderGrid();
+  renderFeatured();
+  renderBestSellers();
+});
+
+document.getElementById("compareGo").addEventListener("click", function(){
+  if (!compareIds.length) return;
+  renderCompareModal();
+  document.getElementById("compareModal").classList.add("open");
+});
+
+function renderCompareModal(){
+  var cols = document.getElementById("compareCols");
+  cols.innerHTML = "";
+  compareIds.forEach(function(id){
+    var p = productById[String(id)];
+    if (!p) return;
+    var col = document.createElement("div");
+    col.className = "compare-col";
+    col.innerHTML =
+      (p.imageUrl ? '<img loading="lazy" src="' + escAttr(p.imageUrl) + '" alt="' + escAttr(p.name) + '" width="1080" height="1080">' : "") +
+      "<h4>" + esc(p.name) + "</h4>" +
+      '<div class="cprice">' + fmtPrice(p.price) + ' <span class="cur">جنيه</span></div>' +
+      '<div class="csec">' + esc(p.section || "—") + '</div>' +
+      '<button type="button" class="cremove" data-remove-id="' + p.id + '">إزالة</button>';
+    cols.appendChild(col);
+  });
+}
+
+document.getElementById("compareCols").addEventListener("click", function(e){
+  var btn = e.target.closest(".cremove");
+  if (!btn) return;
+  var id = Number(btn.getAttribute("data-remove-id"));
+  compareIds = compareIds.filter(function(x){ return x !== id; });
+  updateCompareBar();
+  renderGrid();
+  renderFeatured();
+  renderBestSellers();
+  if (!compareIds.length){
+    document.getElementById("compareModal").classList.remove("open");
+  } else {
+    renderCompareModal();
+  }
+});
+
+document.getElementById("cmpClearAll").addEventListener("click", function(){
+  compareIds = [];
+  updateCompareBar();
+  renderGrid();
+  renderFeatured();
+  renderBestSellers();
+  document.getElementById("compareModal").classList.remove("open");
+});
+document.getElementById("cmpClose").addEventListener("click", function(){
+  document.getElementById("compareModal").classList.remove("open");
+});
+document.getElementById("compareModal").addEventListener("click", function(e){
+  if (e.target === this) this.classList.remove("open");
+});
+
+/* ---------- Quick view ---------- */
+var quickViewId = null;
+function openQuickView(id){
+  var p = productById[String(id)];
+  if (!p) return;
+  quickViewId = id;
+  var box = document.getElementById("qvContent");
+  box.innerHTML =
+    (p.imageUrl ? '<img class="qv-img" src="' + escAttr(p.imageUrl) + '" alt="' + escAttr(p.name) + '" width="1080" height="1080">' : "") +
+    '<div class="qv-name">' + esc(p.name) + '</div>' +
+    '<div class="qv-sec">' + esc(p.section || "") + '</div>' +
+    '<div class="qv-price">' + fmtPrice(p.price) + ' <span class="cur">جنيه</span></div>' +
+    '<div class="qv-row">' +
+      '<div class="field"><label for="qvQty">الكمية</label>' +
+      '<input type="number" id="qvQty" min="1" max="10" value="1"></div>' +
+      '<button type="button" class="wa-btn" id="qvOrder" style="width:auto;padding:12px 26px">اطلب</button>' +
+    '</div>';
+  document.getElementById("quickViewModal").classList.add("open");
+  document.getElementById("qvOrder").addEventListener("click", function(){
+    var q = Math.max(1, Math.min(10, parseInt(document.getElementById("qvQty").value, 10) || 1));
+    document.getElementById("quickViewModal").classList.remove("open");
+    selectProductForOrder(String(quickViewId), q);
+  });
+}
+document.getElementById("qvClose").addEventListener("click", function(){
+  document.getElementById("quickViewModal").classList.remove("open");
+});
+document.getElementById("quickViewModal").addEventListener("click", function(e){
+  if (e.target === this) this.classList.remove("open");
+});
+
+/* ---------- Order form ---------- */
+function buildProductOptions(){
+  productSelect.innerHTML = "";
+  var sorted = allProducts.slice().sort(function(a, b){ return a.id - b.id; });
+  sorted.forEach(function(p){
+    var opt = document.createElement("option");
+    opt.value = String(p.id);
+    opt.textContent = p.name + " — " + fmtPrice(p.price) + " جنيه";
+    productSelect.appendChild(opt);
+  });
+  if (sorted.length) productSelect.value = String(sorted[0].id);
+}
+
+/* ملء قائمة المحافظات */
+GOVERNORATES.forEach(function(g){
+  var opt = document.createElement("option");
+  opt.value = g;
+  opt.textContent = g;
+  govSelect.appendChild(opt);
+});
+
+function updateSummary(){
+  var p = productById[productSelect.value];
+  if (!p){
+    sumProduct.textContent = "—";
+    sumShipping.textContent = "—";
+    sumTotal.textContent = "—";
+    return;
+  }
+  var qty = Math.max(1, Math.min(10, parseInt(qtyInput.value, 10) || 1));
+  var gov = govSelect.value;
+  var ship = gov ? shippingFor(gov, SHIP_RATES) : null;
+  var productTotal = p.price * qty;
+
+  sumProduct.textContent = fmt(productTotal) + (qty > 1 ? " (" + qty + " × " + fmt(p.price) + ")" : "");
+  sumShipping.textContent = ship === null ? "يُحدد عند تأكيد الطلب" : fmt(ship);
+  sumTotal.textContent = ship === null
+    ? fmt(productTotal) + " + الشحن يُحدد عند التأكيد"
+    : fmt(productTotal + ship);
+}
+productSelect.addEventListener("change", updateSummary);
+qtyInput.addEventListener("input", updateSummary);
+govSelect.addEventListener("change", updateSummary);
+
+function setInvalid(id, bad){
+  document.getElementById(id).closest(".field").classList.toggle("invalid", bad);
+  return !bad;
+}
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  var p = productById[productSelect.value];
+  if (!p) return;
+  var qty = Math.max(1, Math.min(10, parseInt(qtyInput.value, 10) || 1));
+  var name = document.getElementById("name").value.trim();
+  var phoneRaw = document.getElementById("phone").value.trim();
+  var phone = normalizeDigits(phoneRaw);
+  var gov = govSelect.value;
+  var address = document.getElementById("address").value.trim();
+  var ship = gov ? shippingFor(gov, SHIP_RATES) : null;
+  var productTotal = p.price * qty;
+
+  var ok = true;
+  ok = setInvalid("name", name.length < 3) && ok;
+  ok = setInvalid("phone", !validEgyptianPhone(phoneRaw)) && ok;
+  ok = setInvalid("governorate", !gov) && ok;
+  ok = setInvalid("address", address.length < 5) && ok;
+  if (!ok){
+    var firstBad = form.querySelector(".field.invalid");
+    if (firstBad) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  var code = "NS-" + String(Math.floor(100000 + Math.random() * 900000));
+  var total = ship === null ? productTotal : productTotal + ship;
+
+  var order = {
+    code: code,
+    customerName: name,
+    phone: phone,
+    governorate: gov,
+    address: address,
+    items: [{ productId: p.id, name: p.name, price: p.price, qty: qty }],
+    subtotal: productTotal,
+    shipping: ship,
+    total: total,
+    status: "new",
+    source: "website",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  var lines = [
+    "طلب جديد من NileStore",
+    "كود الطلب: " + code,
+    "--------------------------",
+    "المنتج: " + p.name,
+    "الكمية: " + qty,
+    "سعر المنتج: " + fmt(productTotal),
+    "الشحن: " + (ship === null ? "يُحدد عند تأكيد الطلب" : fmt(ship)),
+    "الإجمالي: " + (ship === null ? fmt(productTotal) + " + الشحن يُحدد عند التأكيد" : fmt(total)),
+    "--------------------------",
+    "الاسم: " + name,
+    "التليفون: " + phone,
+    "المحافظة: " + gov,
+    "العنوان: " + address
+  ];
+  var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+
+  db.collection("nilestore_orders").add(order)
+    .then(function(){
+      successBox.innerHTML = "<strong>تم استلام طلبك بنجاح!</strong><br>" +
+        "كود الطلب: <span class=\"order-code\">" + esc(code) + "</span><br>" +
+        "هنتصل بيك للتأكيد قبل الشحن. تم تحويلك لواتساب لتأكيد الطلب.";
+      successBox.classList.add("show");
+      window.open(waUrl, "_blank");
+      successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    })
+    .catch(function(){
+      successBox.innerHTML = "<strong>تم إرسال طلبك عبر واتساب فقط.</strong><br>" +
+        "كود الطلب: <span class=\"order-code\">" + esc(code) + "</span><br>" +
+        "تعذّر حفظ الطلب في النظام — لكن تفاصيله اتبعتت على واتساب، وهنتصل بيك للتأكيد.";
+      successBox.classList.add("show");
+      window.open(waUrl, "_blank");
+      successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+});
+
+/* ---------- Start ---------- */
+updateSummary();
+loadStore();
+</script>
+</body>
+</html>
