@@ -919,7 +919,7 @@
           <b>Nile Store</b>
         </div>
         <p style="margin-top:10px" data-i18n="footer_about">متجر النيل الإلكتروني — منتجات مختارة بعناية، توصيل لكل محافظات مصر، والدفع عند الاستلام.</p>
-        <p style="margin-top:8px"><span data-i18n="footer_support">دعم العملاء:</span> <a href="tel:+201013535159" class="font-mono-num" dir="ltr">01013535159</a></p>
+        <p style="margin-top:8px"><span data-i18n="footer_support">دعم العملاء:</span> <a href="tel:+201013535159" data-i18n="footer_call">اتصل بنا</a></p>
         <div class="social-row">
           <a class="soc-btn soc-wa" href="https://wa.me/201003959762" target="_blank" rel="noopener">
             <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
@@ -940,8 +940,8 @@
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer_contact">تواصل معنا</h4>
-        <a href="tel:+201013535159" dir="ltr"><span data-i18n="footer_phone">هاتف الدعم:</span> <span class="font-mono-num">01013535159</span></a>
-        <a href="mailto:esslamtoni1@gmail.com">esslamtoni1@gmail.com</a>
+        <a href="tel:+201013535159"><span data-i18n="footer_phone">هاتف الدعم:</span></a>
+        <a href="mailto:esslamtoni1@gmail.com"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-3px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> <span data-i18n="footer_email">البريد الإلكتروني</span></a>
         <a href="#" id="footerGetApp" data-i18n="get_app">احصل على التطبيق</a>
       </div>
     </div>
@@ -1091,7 +1091,7 @@
     <button type="button" class="modal-close" id="accountClose" aria-label="إغلاق">×</button>
     <h2 data-i18n="account_title">حسابك في Nile Store</h2>
     <p data-i18n="account_text">مفيش حاجة اسمها تسجيل دخول هنا — اطلب كضيف على طول، وهنأكد طلبك على واتساب. كود طلبك هو مرجعك لمتابعة الطلب معانا.</p>
-    <p data-i18n="account_text2">للاستفسار عن أي طلب: واتساب 01003959762 أو هاتف الدعم 01013535159.</p>
+    <p data-i18n="account_text2">للاستفسار عن أي طلب، تواصل معنا عبر واتساب أو هاتف الدعم.</p>
     <button type="button" class="btn-primary" id="accountWaBtn" style="width:auto;padding:12px 26px">WhatsApp</button>
   </div>
 </div>
@@ -1289,7 +1289,7 @@ var STRINGS = {
     err_address: "من فضلك اكتب العنوان بالتفصيل.",
     footer_about: "متجر النيل الإلكتروني — منتجات مختارة بعناية، توصيل لكل محافظات مصر، والدفع عند الاستلام.",
     footer_support: "دعم العملاء:", footer_links: "روابط سريعة", footer_contact: "تواصل معنا",
-    footer_phone: "هاتف الدعم:", footer_rights: "جميع الحقوق محفوظة",
+    footer_phone: "هاتف الدعم:", footer_call: "اتصل بنا", footer_email: "البريد الإلكتروني", footer_rights: "جميع الحقوق محفوظة",
     footer_lang: "اللغة:",
     concierge: "كونسيرج Nile Store",
     clear: "مسح", compare_btn: "قارن", compare_title: "مقارنة المنتجات", clear_compare: "مسح المقارنة",
@@ -1318,7 +1318,7 @@ var STRINGS = {
     app_install: "تثبيت التطبيق",
     account_title: "حسابك في Nile Store",
     account_text: "مفيش حاجة اسمها تسجيل دخول هنا — اطلب كضيف على طول، وهنأكد طلبك على واتساب. كود طلبك هو مرجعك لمتابعة الطلب معانا.",
-    account_text2: "للاستفسار عن أي طلب: واتساب 01003959762 أو هاتف الدعم 01013535159.",
+    account_text2: "للاستفسار عن أي طلب، تواصل معنا عبر واتساب أو هاتف الدعم.",
     ship_tbd: "يُحدد عند تأكيد الطلب",
     products_count: "منتج",
     reviews_word: "تقييم",
@@ -1386,7 +1386,7 @@ var STRINGS = {
     err_address: "Please write the address in detail.",
     footer_about: "Nile Store — carefully selected products, delivery to all Egyptian governorates, cash on delivery.",
     footer_support: "Customer support:", footer_links: "Quick Links", footer_contact: "Contact Us",
-    footer_phone: "Support phone:", footer_rights: "All rights reserved",
+    footer_phone: "Support phone:", footer_call: "Call us", footer_email: "Email", footer_rights: "All rights reserved",
     footer_lang: "Language:",
     concierge: "Nile Store Concierge",
     clear: "Clear", compare_btn: "Compare", compare_title: "Compare Products", clear_compare: "Clear Comparison",
@@ -1415,7 +1415,7 @@ var STRINGS = {
     app_install: "Install App",
     account_title: "Your Nile Store Account",
     account_text: "No sign-in needed here — order as a guest, and we will confirm your order on WhatsApp. Your order code is your reference for following up.",
-    account_text2: "For any order enquiry: WhatsApp 01003959762 or support phone 01013535159.",
+    account_text2: "For any order enquiry, reach us on WhatsApp or by support phone.",
     ship_tbd: "Decided at confirmation",
     products_count: "products",
     reviews_word: "reviews",
@@ -1483,7 +1483,7 @@ var STRINGS = {
     err_address: "Veuillez écrire l'adresse en détail.",
     footer_about: "Nile Store — des produits soigneusement sélectionnés, livraison dans tous les gouvernorats, paiement à la livraison.",
     footer_support: "Service client :", footer_links: "Liens rapides", footer_contact: "Contact",
-    footer_phone: "Téléphone d'assistance :", footer_rights: "Tous droits réservés",
+    footer_phone: "Téléphone d'assistance :", footer_call: "Appelez-nous", footer_email: "E-mail", footer_rights: "Tous droits réservés",
     footer_lang: "Langue :",
     concierge: "Concierge Nile Store",
     clear: "Effacer", compare_btn: "Comparer", compare_title: "Comparer les produits", clear_compare: "Effacer la comparaison",
@@ -1512,7 +1512,7 @@ var STRINGS = {
     app_install: "Installer l'application",
     account_title: "Votre compte Nile Store",
     account_text: "Aucune connexion nécessaire — commandez en tant qu'invité, nous confirmerons sur WhatsApp. Votre code de commande est votre référence de suivi.",
-    account_text2: "Pour toute question : WhatsApp 01003959762 ou téléphone d'assistance 01013535159.",
+    account_text2: "Pour toute question, contactez-nous via WhatsApp ou par téléphone d'assistance.",
     ship_tbd: "Décidé à la confirmation",
     products_count: "produits",
     reviews_word: "avis",
