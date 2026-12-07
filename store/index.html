@@ -529,6 +529,12 @@
   .pay-opt input{width:18px;height:18px;accent-color:var(--teal)}
   .pay-opt small{display:block;font-weight:400;color:var(--muted);font-size:13px}
   .pay-opt:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+  /* Digital-only checkout (cart has only digital books): no COD, no address,
+     no COD trust box — the digital note explains prepay + WhatsApp delivery. */
+  #orderForm.digital-only .pay-opt-cod{display:none}
+  #orderForm.digital-only .trust-list{display:none}
+  #orderForm.digital-only #fieldGov .req,
+  #orderForm.digital-only #fieldAddress .req{display:none}
   .summary{
     background:#FDF8EC;border:1px dashed var(--gold);border-radius:10px;
     padding:12px 14px;margin:6px 0 14px;font-size:15px;
@@ -996,6 +1002,7 @@
   <!-- Checkout view -->
   <div class="drawer-body" id="checkoutView" style="display:none">
     <button type="button" class="back-link" id="backToCartBtn">→ <span data-i18n="back_cart">الرجوع إلى السلة</span></button>
+    <div class="info-box" id="digitalNote" style="display:none" data-i18n="digital_note"></div>
     <div class="success-box" id="orderSuccess" role="status"></div>
     <form id="orderForm" novalidate>
       <div class="field">
@@ -1009,14 +1016,14 @@
         <div class="hint" data-i18n="co_phone_hint">رقم موبايل مصري من 11 رقم يبدأ بـ 01 — هنتصل بيك عليه لتأكيد الطلب.</div>
         <div class="error" data-i18n="err_phone">رقم التليفون غير صحيح — لازم يكون 11 رقم ويبدأ بـ 01.</div>
       </div>
-      <div class="field">
+      <div class="field" id="fieldGov">
         <label for="coGov"><span data-i18n="co_gov">المحافظة</span> <span class="req">*</span></label>
         <select id="coGov" required>
           <option value="" selected disabled data-i18n="co_gov_ph">اختار المحافظة</option>
         </select>
         <div class="error" data-i18n="err_gov">من فضلك اختار المحافظة.</div>
       </div>
-      <div class="field">
+      <div class="field" id="fieldAddress">
         <label for="coAddress"><span data-i18n="co_address">العنوان بالتفصيل</span> <span class="req">*</span></label>
         <textarea id="coAddress" placeholder="الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة مميزة" data-i18n-ph="co_address_ph" required></textarea>
         <div class="error" data-i18n="err_address">من فضلك اكتب العنوان بالتفصيل.</div>
@@ -1024,7 +1031,7 @@
       <div class="field">
         <label data-i18n="co_payment">طريقة الدفع</label>
         <div class="pay-options">
-          <label class="pay-opt"><input type="radio" name="payMethod" value="cod" checked>
+          <label class="pay-opt pay-opt-cod"><input type="radio" name="payMethod" value="cod" checked>
             <span><span data-i18n="pay_cod">الدفع عند الاستلام</span><small data-i18n="pay_cod_d">كاش لما تستلم — عاين المنتج قبل ما تدفع</small></span>
           </label>
           <label class="pay-opt"><input type="radio" name="payMethod" value="vodafone">
@@ -1288,9 +1295,10 @@ var STRINGS = {
     pay_cod: "الدفع عند الاستلام", pay_cod_d: "كاش لما تستلم — عاين المنتج قبل ما تدفع",
     pay_vodafone: "فودافون كاش", pay_vodafone_d: "على الرقم",
     pay_instapay: "إنستاباي", pay_instapay_d: "على الحساب",
-    co_product_total: "سعر المنتجات", co_shipping: "الشحن", co_total: "الإجمالي",
+    co_product_total: "سعر المنتجات", co_shipping: "الشحن", ship_free: "مجاني", co_total: "الإجمالي",
     co_submit: "أكّد الطلب واتساب",
     co_note: "بالضغط على الزر، هيتفتح واتساب برسالة فيها كل تفاصيل طلبك جاهزة للإرسال.",
+    digital_note: "طلب رقمي — الدفع مقدمًا (فودافون كاش أو إنستاباي)، وبعد الدفع ابعت سكرين شوت على واتساب لاستلام رابط تحميل الكتاب. بدون شحن وبدون دفع عند الاستلام.",
     err_name: "من فضلك اكتب الاسم بالكامل.",
     err_phone: "رقم التليفون غير صحيح — لازم يكون 11 رقم ويبدأ بـ 01.",
     err_gov: "من فضلك اختار المحافظة.",
@@ -1385,9 +1393,10 @@ var STRINGS = {
     pay_cod: "Cash on Delivery", pay_cod_d: "Pay cash when you receive — inspect before paying",
     pay_vodafone: "Vodafone Cash", pay_vodafone_d: "To number",
     pay_instapay: "InstaPay", pay_instapay_d: "To account",
-    co_product_total: "Products total", co_shipping: "Shipping", co_total: "Total",
+    co_product_total: "Products total", co_shipping: "Shipping", ship_free: "Free", co_total: "Total",
     co_submit: "Confirm Order on WhatsApp",
     co_note: "Tapping the button opens WhatsApp with your full order details ready to send.",
+    digital_note: "Digital order — pay in advance (Vodafone Cash or InstaPay), then send the payment screenshot on WhatsApp to receive the book download link. No shipping, no cash on delivery.",
     err_name: "Please write your full name.",
     err_phone: "Invalid phone — it must be 11 digits starting with 01.",
     err_gov: "Please choose the governorate.",
@@ -1482,9 +1491,10 @@ var STRINGS = {
     pay_cod: "Paiement à la livraison", pay_cod_d: "Payez en espèces à la réception — inspectez avant de payer",
     pay_vodafone: "Vodafone Cash", pay_vodafone_d: "Au numéro",
     pay_instapay: "InstaPay", pay_instapay_d: "Au compte",
-    co_product_total: "Total des produits", co_shipping: "Livraison", co_total: "Total",
+    co_product_total: "Total des produits", co_shipping: "Livraison", ship_free: "Gratuite", co_total: "Total",
     co_submit: "Confirmer la commande sur WhatsApp",
     co_note: "En appuyant sur le bouton, WhatsApp s'ouvre avec les détails de votre commande prêts à envoyer.",
+    digital_note: "Commande numérique — payez d'avance (Vodafone Cash ou InstaPay), puis envoyez la capture du paiement sur WhatsApp pour recevoir le lien de téléchargement du livre. Pas de livraison, pas de paiement à la livraison.",
     err_name: "Veuillez écrire votre nom complet.",
     err_phone: "Numéro invalide — 11 chiffres commençant par 01.",
     err_gov: "Veuillez choisir le gouvernorat.",
@@ -1532,8 +1542,9 @@ function t(key){
   var pack = STRINGS[currentLang] || STRINGS.ar;
   return (pack[key] != null ? pack[key] : STRINGS.ar[key]);
 }
-/* Section name translations for the 11 Safka sections */
+/* Section name translations for the 12 sections (11 Safka + digital books) */
 var SECTION_NAMES = {
+  "كتب رقمية": { en: "Digital Books", fr: "Livres numériques" },
   "العناية الشخصية والتجميل": { en: "Personal Care & Beauty", fr: "Soins personnels et beauté" },
   "الصحة والعافية": { en: "Health & Wellness", fr: "Santé et bien-être" },
   "المطبخ": { en: "Kitchen", fr: "Cuisine" },
@@ -1645,7 +1656,9 @@ function loadStore(){
           reviews: (d.reviews != null ? Number(d.reviews) : null),
           imageUrl: d.imageUrl || null,
           section: d.section || "",
-          featured: d.featured === true
+          featured: d.featured === true,
+          digital: d.digital === true,
+          productType: d.productType || null
         };
         allProducts.push(p);
         productById[String(p.id)] = p;
@@ -2263,7 +2276,7 @@ function showCheckoutView(){
   document.getElementById("cartFoot").style.display = "none";
   document.getElementById("checkoutView").style.display = "";
   document.getElementById("drawerTitle").textContent = t("checkout_btn");
-  updateCheckoutSummary();
+  applyDigitalCheckout();
 }
 document.getElementById("bagBtn").addEventListener("click", openCart);
 document.getElementById("cartClose").addEventListener("click", closeCart);
@@ -2301,15 +2314,42 @@ function payMethodLabel(){
   if (m === "instapay") return t("pay_instapay");
   return t("pay_cod");
 }
+/* ---------- Digital books (كتب رقمية): no shipping, no COD, no address ---------- */
+function isDigitalProduct(p){ return !!(p && (p.productType === "digital" || p.digital === true)); }
+function isDigitalOnlyCart(){
+  if (!cart.length) return false;
+  for (var i = 0; i < cart.length; i++){
+    var p = productById[String(cart[i].id)];
+    if (!p || !isDigitalProduct(p)) return false;
+  }
+  return true;
+}
+function applyDigitalCheckout(){
+  var digitalOnly = isDigitalOnlyCart();
+  var form = document.getElementById("orderForm");
+  form.classList.toggle("digital-only", digitalOnly);
+  document.getElementById("digitalNote").style.display = digitalOnly ? "" : "none";
+  document.getElementById("coGov").required = !digitalOnly;
+  document.getElementById("coAddress").required = !digitalOnly;
+  if (digitalOnly){
+    var codRadio = document.querySelector('input[name="payMethod"][value="cod"]');
+    if (codRadio && codRadio.checked){
+      var voda = document.querySelector('input[name="payMethod"][value="vodafone"]');
+      if (voda) voda.checked = true;
+    }
+  }
+  updateCheckoutSummary();
+}
 function updateCheckoutSummary(){
   var sub = cartSubtotal();
   var gov = govSelect.value;
-  var ship = gov ? shippingFor(gov, SHIP_RATES) : null;
+  var digitalOnly = isDigitalOnlyCart();
+  var ship = digitalOnly ? 0 : (gov ? shippingFor(gov, SHIP_RATES) : null);
   document.getElementById("coSumProduct").textContent = fmt(sub);
-  document.getElementById("coSumShipping").textContent = ship === null ? t("ship_tbd") : fmt(ship);
-  document.getElementById("coSumTotal").textContent = ship === null
-    ? fmt(sub) + " + " + t("ship_tbd")
-    : fmt(sub + ship);
+  document.getElementById("coSumShipping").textContent = digitalOnly ? t("ship_free") : (ship === null ? t("ship_tbd") : fmt(ship));
+  document.getElementById("coSumTotal").textContent = (digitalOnly || ship !== null)
+    ? fmt(sub + (ship || 0))
+    : fmt(sub) + " + " + t("ship_tbd");
 }
 govSelect.addEventListener("change", updateCheckoutSummary);
 
@@ -2331,12 +2371,13 @@ orderForm.addEventListener("submit", function(e){
   var phone = normalizeDigits(phoneRaw);
   var gov = govSelect.value;
   var address = document.getElementById("coAddress").value.trim();
+  var digitalOnly = isDigitalOnlyCart();
 
   var ok = true;
   ok = setInvalid("coName", name.length < 3) && ok;
   ok = setInvalid("coPhone", !validEgyptianPhone(phoneRaw)) && ok;
-  ok = setInvalid("coGov", !gov) && ok;
-  ok = setInvalid("coAddress", address.length < 5) && ok;
+  ok = setInvalid("coGov", !digitalOnly && !gov) && ok;
+  ok = setInvalid("coAddress", !digitalOnly && address.length < 5) && ok;
   if (!ok){
     var firstBad = orderForm.querySelector(".field.invalid");
     if (firstBad) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2353,7 +2394,7 @@ orderForm.addEventListener("submit", function(e){
   });
   if (!items.length) return;
 
-  var ship = gov ? shippingFor(gov, SHIP_RATES) : null;
+  var ship = digitalOnly ? 0 : (gov ? shippingFor(gov, SHIP_RATES) : null);
   var total = ship === null ? subtotal : subtotal + ship;
   var code = "NS-" + String(Math.floor(100000 + Math.random() * 900000));
 
@@ -2377,19 +2418,20 @@ orderForm.addEventListener("submit", function(e){
     "كود الطلب: " + code,
     "--------------------------"
   ];
+  if (digitalOnly) lines.push("طلب رقمي — الدفع مقدمًا، وإرسال سكرين شوت الدفع على واتساب لاستلام رابط التحميل.");
   items.forEach(function(it){
     lines.push(it.name + " × " + it.qty + " = " + fmt(it.price * it.qty));
   });
   lines.push("--------------------------");
   lines.push("سعر المنتجات: " + fmt(subtotal));
-  lines.push("الشحن: " + (ship === null ? "يُحدد عند تأكيد الطلب" : fmt(ship)));
-  lines.push("الإجمالي: " + (ship === null ? fmt(subtotal) + " + الشحن يُحدد عند التأكيد" : fmt(total)));
+  lines.push("الشحن: " + (digitalOnly ? "مجاني (طلب رقمي — بدون شحن)" : (ship === null ? "يُحدد عند تأكيد الطلب" : fmt(ship))));
+  lines.push("الإجمالي: " + (digitalOnly ? fmt(total) : (ship === null ? fmt(subtotal) + " + الشحن يُحدد عند التأكيد" : fmt(total))));
   lines.push("طريقة الدفع: " + payMethodLabel());
   lines.push("--------------------------");
   lines.push("الاسم: " + name);
   lines.push("التليفون: " + phone);
-  lines.push("المحافظة: " + gov);
-  lines.push("العنوان: " + address);
+  if (gov) lines.push("المحافظة: " + gov);
+  if (address) lines.push("العنوان: " + address);
   var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
 
   function onSaved(){
