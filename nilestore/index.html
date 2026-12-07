@@ -253,6 +253,13 @@
     grid-template-columns:repeat(2, 1fr);
     gap:14px;
   }
+  .cat-block{margin-bottom:30px;padding-bottom:26px;border-bottom:1px solid var(--border)}
+  .cat-block:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .cat-block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .cat-block-head h3{font-size:20px;font-weight:800}
+  .cat-block-head .cat-count{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .sec-more{display:block;margin:16px auto 0;padding:10px 30px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+  .sec-more:hover{background:var(--light-teal)}
   .card{
     background:#fff;border:1px solid var(--border);border-radius:16px;
     overflow:hidden;display:flex;flex-direction:column;
@@ -419,6 +426,8 @@
     font-family:inherit;font-size:14px;font-weight:700;color:var(--text);
     padding:6px 10px;border:1px solid var(--border);border-radius:9px;background:#fff;
   }
+  .footer-sig{text-align:center;padding:16px 0 6px;margin-top:16px;border-top:1px solid rgba(200,157,60,.35)}
+  .footer-sig a{color:var(--gold);font-weight:800;font-size:16px;letter-spacing:3px;text-decoration:none}
 
   /* ===== Floating concierge ===== */
   .concierge-btn{
@@ -705,7 +714,6 @@
             <h1 data-i18n="hero_title">كل اللي بيتك محتاجه، يوصلك لحد الباب</h1>
             <p class="hero-sub" data-i18n="hero_sub">منتجات مختارة بعناية من كل مصر — جودة مضمونة، وأسعار واضحة، والدفع عند الاستلام.</p>
             <hr class="hero-divider">
-            <p class="hero-code" data-i18n="hero_code">استخدم كود NILE10 لخصم 10% على الطلبات فوق 500 جنيه</p>
             <button type="button" class="hero-cta" id="heroCta" data-i18n="hero_cta">تصفح الكتالوج ←</button>
           </div>
           <div class="hero-media">
@@ -723,7 +731,7 @@
             <button type="button" class="hero-cta" id="heroCta2" data-i18n="hero_cta">تصفح الكتالوج ←</button>
           </div>
           <div class="hero-media">
-            <div class="hero-fallback">NILE10 −10%</div>
+            <div class="hero-fallback">Nile Store</div>
           </div>
         </div>
       </div>
@@ -956,6 +964,7 @@
         </select>
       </span>
     </div>
+    <div class="footer-sig"><a href="https://is.gd/toni_media" target="_blank" rel="noopener">Toni Media</a></div>
   </div>
 </footer>
 
@@ -1235,7 +1244,6 @@ var STRINGS = {
     hero_kicker: "تشكيلة النيل المختارة · مصر",
     hero_title: "كل اللي بيتك محتاجه، يوصلك لحد الباب",
     hero_sub: "منتجات مختارة بعناية من كل مصر — جودة مضمونة، وأسعار واضحة، والدفع عند الاستلام.",
-    hero_code: "استخدم كود NILE10 لخصم 10% على الطلبات فوق 500 جنيه",
     hero_cta: "تصفح الكتالوج ←",
     hero2_kicker: "الدفع عند الاستلام · بدون دفع مقدم",
     hero2_title: "اطلب دلوقتي، وادفع لما تستلم",
@@ -1300,6 +1308,7 @@ var STRINGS = {
     no_match: "مفيش منتج بالاسم ده — جرّب كلمة تانية.",
     showing: "عرض",
     products_word: "منتج من",
+    show_more: "عرض المزيد", show_less: "عرض أقل",
     add_to_cart: "أضف إلى السلة", added: "تمت الإضافة ✓",
     in_stock: "متوفر", in_compare: "✓ في المقارنة", compare: "قارن",
     remove: "إزالة", order_now: "اطلب الآن", qty_label: "الكمية",
@@ -1332,7 +1341,6 @@ var STRINGS = {
     hero_kicker: "Curated Nile Collection · Egypt",
     hero_title: "Everything your home needs, delivered to your door",
     hero_sub: "Carefully selected products from across Egypt — guaranteed quality, clear prices, cash on delivery.",
-    hero_code: "Use code NILE10 for 10% off orders above 500 EGP",
     hero_cta: "Browse Catalog →",
     hero2_kicker: "Cash on Delivery · No prepayment",
     hero2_title: "Order now, pay when you receive",
@@ -1397,6 +1405,7 @@ var STRINGS = {
     no_match: "No product matches that name — try another word.",
     showing: "Showing",
     products_word: "products of",
+    show_more: "Show more", show_less: "Show less",
     add_to_cart: "Add to Cart", added: "Added ✓",
     in_stock: "In stock", in_compare: "✓ In comparison", compare: "Compare",
     remove: "Remove", order_now: "Order Now", qty_label: "Quantity",
@@ -1429,7 +1438,6 @@ var STRINGS = {
     hero_kicker: "Collection du Nil · Égypte",
     hero_title: "Tout ce qu'il faut pour votre maison, livré à votre porte",
     hero_sub: "Des produits soigneusement sélectionnés dans toute l'Égypte — qualité garantie, prix clairs, paiement à la livraison.",
-    hero_code: "Utilisez le code NILE10 pour 10 % de réduction dès 500 EGP",
     hero_cta: "Parcourir le catalogue →",
     hero2_kicker: "Paiement à la livraison · Aucun prépaiement",
     hero2_title: "Commandez maintenant, payez à la réception",
@@ -1494,6 +1502,7 @@ var STRINGS = {
     no_match: "Aucun produit ne correspond — essayez un autre mot.",
     showing: "Affichage de",
     products_word: "produits sur",
+    show_more: "Afficher plus", show_less: "Afficher moins",
     add_to_cart: "Ajouter au panier", added: "Ajouté ✓",
     in_stock: "En stock", in_compare: "✓ En comparaison", compare: "Comparer",
     remove: "Supprimer", order_now: "Commander", qty_label: "Quantité",
@@ -1873,7 +1882,48 @@ function getFiltered(){
   }
   return list;
 }
+var expandedSections = {};
+function isHomeView(){
+  return !norm(searchQuery) && activeSection === "all" && sortMode === "newest";
+}
+function renderSectioned(){
+  grid.style.display = "block";
+  grid.innerHTML = "";
+  var shown = 0;
+  sectionsList.forEach(function(sec){
+    var items = allProducts.filter(function(p){ return p.section === sec; });
+    if (!items.length) return;
+    items.sort(function(a, b){ return b.id - a.id; });
+    var expanded = !!expandedSections[sec];
+    var preview = expanded ? items : items.slice(0, 4);
+    var block = document.createElement("div");
+    block.className = "cat-block";
+    var head = document.createElement("div");
+    head.className = "cat-block-head";
+    head.innerHTML = "<h3>" + esc(sectionLabel(sec)) + "</h3>" +
+      '<span class="cat-count font-mono-num">' + items.length.toLocaleString("en-US") + " " + esc(t("products_count")) + "</span>";
+    block.appendChild(head);
+    var sub = document.createElement("div");
+    sub.className = "products";
+    preview.forEach(function(p){ sub.appendChild(makeCard(p, null)); });
+    block.appendChild(sub);
+    if (items.length > 4){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sec-more";
+      btn.setAttribute("data-section-more", sec);
+      btn.textContent = expanded ? t("show_less") : t("show_more");
+      block.appendChild(btn);
+    }
+    grid.appendChild(block);
+    shown += preview.length;
+  });
+  productCount.textContent = t("showing") + " " + shown.toLocaleString("en-US") +
+    " " + t("products_word") + " " + allProducts.length.toLocaleString("en-US");
+}
 function renderGrid(){
+  if (allProducts.length && isHomeView()){ renderSectioned(); return; }
+  grid.style.display = "";
   var list = getFiltered();
   grid.innerHTML = "";
   if (!list.length){
@@ -1886,6 +1936,13 @@ function renderGrid(){
   productCount.textContent = t("showing") + " " + list.length.toLocaleString("en-US") +
     " " + t("products_word") + " " + allProducts.length.toLocaleString("en-US");
 }
+grid.addEventListener("click", function(e){
+  var more = e.target.closest("[data-section-more]");
+  if (!more) return;
+  var sec = more.getAttribute("data-section-more");
+  expandedSections[sec] = !expandedSections[sec];
+  renderGrid();
+});
 searchInput.addEventListener("input", function(){
   searchQuery = searchInput.value;
   renderGrid();
