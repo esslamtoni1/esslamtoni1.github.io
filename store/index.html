@@ -994,7 +994,7 @@
   </div>
   <div class="drawer-foot" id="cartFoot">
     <div class="summary-row"><span data-i18n="cart_subtotal">المجموع الفرعي</span><span class="font-mono-num" id="cartSubtotal">0 جنيه</span></div>
-    <p class="ship-note" data-i18n="cart_ship_note">مصاريف الشحن بتتحدد حسب المحافظة عند إتمام الطلب (85 / 95 / 110 جنيه).</p>
+    <p class="ship-note" id="cartShipNote" data-i18n="cart_ship_note">مصاريف الشحن بتتحدد حسب المحافظة عند إتمام الطلب (85 / 95 / 110 جنيه).</p>
     <button type="button" class="btn-primary" id="goCheckoutBtn" data-i18n="checkout_btn">إتمام الطلب</button>
     <button type="button" class="btn-ghost" id="continueBtn" data-i18n="continue_btn">متابعة التسوق</button>
   </div>
@@ -1002,7 +1002,7 @@
   <!-- Checkout view -->
   <div class="drawer-body" id="checkoutView" style="display:none">
     <button type="button" class="back-link" id="backToCartBtn">→ <span data-i18n="back_cart">الرجوع إلى السلة</span></button>
-    <div class="info-box" id="digitalNote" style="display:none" data-i18n="digital_note"></div>
+    <div class="info-box" id="digitalNote" style="display:none" data-i18n="digital_note">طلب رقمي — الدفع مقدمًا (فودافون كاش أو إنستاباي)، وبعد الدفع ابعت سكرين شوت على واتساب لاستلام رابط تحميل الكتاب. بدون شحن وبدون دفع عند الاستلام.</div>
     <div class="success-box" id="orderSuccess" role="status"></div>
     <form id="orderForm" novalidate>
       <div class="field">
@@ -1284,6 +1284,7 @@ var STRINGS = {
     cart_title: "سلة التسوق", cart_empty: "سلتك فاضية — اختار منتجات من الكتالوج.",
     cart_subtotal: "المجموع الفرعي",
     cart_ship_note: "مصاريف الشحن بتتحدد حسب المحافظة عند إتمام الطلب (85 / 95 / 110 جنيه).",
+    cart_ship_note_digital: "مجاني — طلب رقمي.",
     checkout_btn: "إتمام الطلب", continue_btn: "متابعة التسوق",
     back_cart: "الرجوع إلى السلة",
     co_name: "الاسم بالكامل", co_name_ph: "مثال: أحمد محمد علي",
@@ -1382,6 +1383,7 @@ var STRINGS = {
     cart_title: "Shopping Bag", cart_empty: "Your bag is empty — pick products from the catalog.",
     cart_subtotal: "Subtotal",
     cart_ship_note: "Shipping depends on the governorate at checkout (85 / 95 / 110 EGP).",
+    cart_ship_note_digital: "Free — digital order.",
     checkout_btn: "Checkout", continue_btn: "Continue Shopping",
     back_cart: "Back to Bag",
     co_name: "Full Name", co_name_ph: "e.g. Ahmed Mohamed Ali",
@@ -1480,6 +1482,7 @@ var STRINGS = {
     cart_title: "Panier", cart_empty: "Votre panier est vide — choisissez des produits dans le catalogue.",
     cart_subtotal: "Sous-total",
     cart_ship_note: "Les frais de livraison dépendent du gouvernorat au moment de la commande (85 / 95 / 110 EGP).",
+    cart_ship_note_digital: "Gratuit — commande numérique.",
     checkout_btn: "Commander", continue_btn: "Continuer vos achats",
     back_cart: "Retour au panier",
     co_name: "Nom complet", co_name_ph: "ex. Ahmed Mohamed Ali",
@@ -2229,6 +2232,8 @@ function renderCart(){
     box.appendChild(row);
   });
   document.getElementById("cartSubtotal").textContent = fmt(cartSubtotal());
+  var shipNote = document.getElementById("cartShipNote");
+  if (shipNote) shipNote.textContent = isDigitalOnlyCart() ? t("cart_ship_note_digital") : t("cart_ship_note");
 }
 document.getElementById("cartItems").addEventListener("click", function(e){
   var inc = e.target.closest("[data-inc]");
@@ -2328,7 +2333,9 @@ function applyDigitalCheckout(){
   var digitalOnly = isDigitalOnlyCart();
   var form = document.getElementById("orderForm");
   form.classList.toggle("digital-only", digitalOnly);
-  document.getElementById("digitalNote").style.display = digitalOnly ? "" : "none";
+  var note = document.getElementById("digitalNote");
+  if (digitalOnly) note.textContent = t("digital_note");
+  note.style.display = digitalOnly ? "" : "none";
   document.getElementById("coGov").required = !digitalOnly;
   document.getElementById("coAddress").required = !digitalOnly;
   if (digitalOnly){
