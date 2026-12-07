@@ -1786,10 +1786,6 @@ function cardHTML(p, badge){
     html += '<span class="discount-badge font-mono-num">-' + discountPct(p) + '%</span>';
   }
   html += '<div class="card-body">';
-  html += '<div class="card-top">' +
-    '<span class="card-cat">' + esc(sectionLabel(p.section) || "") + '</span>' +
-    '<span class="stock-badge">' + esc(t("in_stock")) + '</span>' +
-    '</div>';
   if (badge){
     html += '<div><span class="rank-badge">' + esc(badge) + '</span></div>';
   }
