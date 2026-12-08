@@ -773,7 +773,7 @@
     </button>
     <button type="button" class="aud-tab" data-aud="adults" role="tab" aria-selected="false">
       كتب للكبار
-      <small>قريبًا — أول كتاب قيد الإعداد</small>
+      <small>أول كتاب متاح الآن</small>
     </button>
   </div>
 
@@ -785,17 +785,9 @@
   </section>
 
   <section id="adultsPanel" role="tabpanel" hidden>
-    <div class="soon-note">قسم الكبار قيد الإعداد — بنجهز أول كتب الكبار، وأولها مجموعة قصص رعب حقيقية موثقة. تابعنا، الكتاب جاي قريب.</div>
-    <div class="products">
-      <article class="card coming-soon">
-        <div class="soon-cover">قصص رعب حقيقية</div>
-        <div class="card-body">
-          <div><span class="soon-badge">قريبًا</span></div>
-          <h3>قصص رعب حقيقية</h3>
-          <p class="book-meta">مجموعة قصص رعب حقيقية موثقة من حول العالم — من أرشيف إسلام (50 قصة موثقة بمصادرها). الكتاب قيد الإعداد، والتفاصيل الكاملة قريبًا.</p>
-        </div>
-      </article>
-    </div>
+    <div class="soon-note">قسم الكبار — أول كتاب متاح الآن، وكتب تانية جاية قريبًا.</div>
+    <div class="products" id="adultsGrid"></div>
+    <p class="lib-count" id="adultsCount"></p>
   </section>
 
   <section class="how" aria-label="كيف تشتري؟">
@@ -858,7 +850,8 @@ var BOOK_META = {
   1002: { pages: 29, ages: "4–7" },
   1003: { pages: 21, ages: "4–7" },
   1004: { pages: 13, ages: "7–10" },
-  1005: { pages: 27, ages: "4–7" }
+  1005: { pages: 27, ages: "4–7" },
+  1007: { pages: 37, adult: true }
 };
 var FILTERS = [
   { key: "all", label: "الكل" },
@@ -930,6 +923,7 @@ function addToCart(id, qty, btn){
 
 /* ---------- Library data ---------- */
 var allBooks = [];
+var adultBooks = [];
 var productById = {};
 var bundleDoc = null;
 var currentFilter = "all";
@@ -946,6 +940,7 @@ function bookCategory(p){
 function bookMetaLine(p){
   var m = BOOK_META[p.id];
   if (!m) return "";
+  if (m.adult) return '<div class="book-meta">' + m.pages + ' صفحة · للكبار</div>';
   return '<div class="book-meta">' + m.pages + ' صفحة · سن ' + esc(m.ages) + ' سنوات</div>';
 }
 function cardHTML(p){
@@ -994,6 +989,17 @@ function renderBooks(){
     list.forEach(function(p){ grid.appendChild(makeCard(p)); });
   }
   count.textContent = "عرض " + list.length + " من " + allBooks.length + " كتاب";
+}
+function renderAdults(){
+  var grid = document.getElementById("adultsGrid");
+  var count = document.getElementById("adultsCount");
+  grid.innerHTML = "";
+  if (!adultBooks.length){
+    grid.innerHTML = '<p class="no-results">لا توجد كتب للكبار بعد.</p>';
+  } else {
+    adultBooks.forEach(function(p){ grid.appendChild(makeCard(p)); });
+  }
+  count.textContent = "عرض " + adultBooks.length + " من " + adultBooks.length + " كتاب";
 }
 function renderStats(){
   var el = document.getElementById("libStats");
@@ -1049,6 +1055,7 @@ function loadLibrary(){
     })
     .then(function(snap){
       allBooks = [];
+      adultBooks = [];
       productById = {};
       bundleDoc = null;
       snap.forEach(function(doc){
@@ -1065,10 +1072,11 @@ function loadLibrary(){
           productType: d.productType || null
         };
         productById[String(p.id)] = p;
-        if (p.id === BUNDLE_ID) { bundleDoc = p; } else { allBooks.push(p); }
+        if (p.id === BUNDLE_ID) { bundleDoc = p; } else if (d.audience === "adults") { adultBooks.push(p); } else { allBooks.push(p); }
       });
       renderChips();
       renderBooks();
+      renderAdults();
       renderBundle();
       renderStats();
     })
@@ -1087,6 +1095,11 @@ document.getElementById("filterChips").addEventListener("click", function(e){
   renderBooks();
 });
 document.getElementById("booksGrid").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-add-id]");
+  if (!btn) return;
+  addToCart(Number(btn.getAttribute("data-add-id")), 1, btn);
+});
+document.getElementById("adultsGrid").addEventListener("click", function(e){
   var btn = e.target.closest("[data-add-id]");
   if (!btn) return;
   addToCart(Number(btn.getAttribute("data-add-id")), 1, btn);
