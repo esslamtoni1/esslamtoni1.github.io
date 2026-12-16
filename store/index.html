@@ -914,6 +914,34 @@
         <ul><li data-i18n="ship_t4">مصاريف الشحن تُحدد عند تأكيد الطلب.</li></ul>
       </div>
     </div>
+    <h3 style="margin:22px 0 6px">شحن الملابس واللانجيري (H&amp;M)</h3>
+    <p class="section-sub">أسعار خاصة بمنتجات قسمي «ملابس» و«لانجيري» بس. التسليم أقرب مكان لخط سير المندوب، ولا يوجد تسليم منازل في محافظات الدفع عند الاستلام.</p>
+    <div class="ship-grid">
+      <div class="info-box">
+        <h3 class="font-mono-num">90 جنيه</h3>
+        <ul><li>الزقازيق — دفع عند الاستلام.</li></ul>
+      </div>
+      <div class="info-box">
+        <h3 class="font-mono-num">من 120 جنيه</h3>
+        <ul><li>باقي محافظة الشرقية — دفع عند الاستلام.</li></ul>
+      </div>
+      <div class="info-box">
+        <h3 class="font-mono-num">150 جنيه</h3>
+        <ul><li>القاهرة والجيزة والمترو، القليوبية، الدقهلية (المنصورة)، المنوفية، الغربية، كفر الشيخ، الإسكندرية، البحيرة (رشيد)، دمياط، الإسماعيلية، السويس، الفيوم، بني سويف — دفع عند الاستلام.</li></ul>
+      </div>
+      <div class="info-box">
+        <h3 class="font-mono-num">160 جنيه</h3>
+        <ul><li>المنيا، أسيوط، سوهاج — دفع عند الاستلام.</li></ul>
+      </div>
+      <div class="info-box">
+        <h3>دفع مسبق — بريد أو إيرجنت</h3>
+        <ul><li>قنا، الأقصر، أسوان، بورسعيد، البحر الأحمر (الغردقة): حوّل ثمن الأوردر كاش أو إنستاباي، والشحن بريد أو إيرجنت. مصاريف إيرجنت تُدفع عند الاستلام، والبريد 200 جنيه تُحوّل فوق ثمن الأوردر.</li></ul>
+      </div>
+      <div class="info-box">
+        <h3>دفع مسبق — بريد فقط</h3>
+        <ul><li>مرسى مطروح، الوادي الجديد، جنوب سيناء (شرم الشيخ): حوّل ثمن الأوردر + 200 جنيه مصاريف شحن بالبريد كاش أو إنستاباي.</li></ul>
+      </div>
+    </div>
   </section>
 
   <!-- ===== COD / trust notes ===== -->
@@ -1012,6 +1040,7 @@
   <!-- Checkout view -->
   <div class="drawer-body" id="checkoutView" style="display:none">
     <button type="button" class="back-link" id="backToCartBtn">→ <span data-i18n="back_cart">الرجوع إلى السلة</span></button>
+    <div class="info-box" id="clothingShipNote" style="display:none"></div>
     <div class="info-box" id="digitalNote" style="display:none" data-i18n="digital_note">طلب رقمي — الدفع مقدمًا (فودافون كاش أو إنستاباي)، وبعد الدفع ابعت سكرين شوت على واتساب لاستلام رابط تحميل الكتاب. بدون شحن وبدون دفع عند الاستلام.</div>
     <div class="success-box" id="orderSuccess" role="status"></div>
     <form id="orderForm" novalidate>
@@ -1037,6 +1066,13 @@
         <label for="coAddress"><span data-i18n="co_address">العنوان بالتفصيل</span> <span class="req">*</span></label>
         <textarea id="coAddress" placeholder="الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة مميزة" data-i18n-ph="co_address_ph" required></textarea>
         <div class="error" data-i18n="err_address">من فضلك اكتب العنوان بالتفصيل.</div>
+      </div>
+      <div class="field" id="fieldCarrier" style="display:none">
+        <label for="coCarrier">طريقة شحن الملابس/اللانجيري</label>
+        <select id="coCarrier">
+          <option value="ergent" selected>إيرجنت — مصاريف الشحن تُدفع عند الاستلام</option>
+          <option value="post">بريد — 200 جنيه تُحوّل مع ثمن الأوردر</option>
+        </select>
       </div>
       <div class="field">
         <label data-i18n="co_payment">طريقة الدفع</label>
@@ -1189,6 +1225,85 @@ function shippingFor(gov, rates){
   return null; // يُحدد عند تأكيد الطلب
 }
 
+/* ---------- شحن الملابس واللانجيري (H&M) ---------- */
+var CLOTHING_SECTIONS = ["ملابس", "لانجيري"];
+var CLOTHING_COD_RATES = {
+  "الشرقية": 120,
+  "القليوبية": 150, "الدقهلية": 150, "المنوفية": 150, "الغربية": 150,
+  "كفر الشيخ": 150, "الإسكندرية": 150, "البحيرة": 150, "دمياط": 150,
+  "الإسماعيلية": 150, "السويس": 150, "القاهرة": 150, "الجيزة": 150,
+  "الفيوم": 150, "بني سويف": 150,
+  "المنيا": 160, "أسيوط": 160, "سوهاج": 160
+};
+var CLOTHING_PREPAID = {
+  "قنا": "both", "الأقصر": "both", "أسوان": "both",
+  "بورسعيد": "both", "البحر الأحمر": "both",
+  "مطروح": "post", "الوادي الجديد": "post", "جنوب سيناء": "post"
+};
+function isClothingProduct(p){ return !!(p && CLOTHING_SECTIONS.indexOf(p.section) !== -1); }
+function cartHasClothing(){
+  for (var i = 0; i < cart.length; i++){
+    if (isClothingProduct(productById[String(cart[i].id)])) return true;
+  }
+  return false;
+}
+function cartHasOtherPhysical(){
+  for (var i = 0; i < cart.length; i++){
+    var p = productById[String(cart[i].id)];
+    if (p && !isDigitalProduct(p) && !isClothingProduct(p)) return true;
+  }
+  return false;
+}
+function clothingShippingInfo(gov, address){
+  if (!gov) return null;
+  if (CLOTHING_PREPAID[gov]) return { prepaid: true, postOnly: CLOTHING_PREPAID[gov] === "post", fee: null };
+  if (gov === "الشرقية"){
+    var zag = /زقازيق/.test(address || "");
+    return { prepaid: false, fee: zag ? 90 : 120, zagazig: zag, from: !zag };
+  }
+  if (CLOTHING_COD_RATES[gov] != null) return { prepaid: false, fee: CLOTHING_COD_RATES[gov] };
+  return { prepaid: false, fee: null, unknown: true };
+}
+function computeShipping(gov, address){
+  var out = { fee: null, known: 0, tbd: false, clothing: null, carrier: null, prepaidClothing: false };
+  if (isDigitalOnlyCart()){ out.fee = 0; return out; }
+  if (!gov){ out.tbd = true; return out; }
+  if (cartHasClothing()){
+    var info = clothingShippingInfo(gov, address);
+    out.clothing = info;
+    if (info && info.prepaid){
+      out.prepaidClothing = true;
+      var sel = document.getElementById("coCarrier");
+      out.carrier = info.postOnly ? "post" : (sel ? sel.value : "ergent");
+      if (out.carrier === "post") out.known += 200;
+      else out.tbd = true; /* إيرجنت: المصاريف عند الاستلام */
+    } else if (info && info.fee != null){
+      out.known += info.fee;
+    } else {
+      out.tbd = true;
+    }
+  }
+  if (cartHasOtherPhysical()){
+    var g = shippingFor(gov, SHIP_RATES);
+    if (g == null) out.tbd = true; else out.known += g;
+  }
+  out.fee = out.tbd ? null : out.known;
+  return out;
+}
+function clothingShipNoteText(gov, address){
+  if (!cartHasClothing()) return "";
+  if (!gov) return "شحن الملابس واللانجيري (H&M) بيتحسب حسب المحافظة: 90–160 جنيه دفع عند الاستلام، والمحافظات البعيدة دفع مسبق بريد/إيرجنت. اختار المحافظة عشان يظهر الشحن.";
+  var info = clothingShippingInfo(gov, address);
+  if (info && info.prepaid){
+    if (info.postOnly) return "المحافظة دي دفع مسبق للملابس واللانجيري والشحن بالبريد فقط: حوّل ثمن الأوردر + 200 جنيه مصاريف شحن كاش أو إنستاباي.";
+    return "المحافظة دي دفع مسبق للملابس واللانجيري: حوّل ثمن الأوردر كاش أو إنستاباي، والشحن إيرجنت (مصاريفه عند الاستلام) أو بريد (200 جنيه تُحوّل فوق ثمن الأوردر).";
+  }
+  if (info && info.fee != null){
+    return "شحن الملابس واللانجيري (H&M) للمحافظة دي: " + (info.from ? "من " : "") + info.fee + " جنيه، دفع عند الاستلام. التسليم أقرب مكان لخط سير المندوب، ولا يوجد تسليم منازل." + (gov === "الشرقية" && !info.zagazig ? " لو التسليم في الزقازيق اكتبها في العنوان والشحن يبقى 90 جنيه." : "");
+  }
+  return "شحن الملابس واللانجيري للمحافظة دي يُحدد عند تأكيد الطلب.";
+}
+
 var WHATSAPP_NUMBER = FALLBACK_WHATSAPP;
 var SHIP_RATES = FALLBACK_SHIPPING;
 
@@ -1295,6 +1410,7 @@ var STRINGS = {
     cart_subtotal: "المجموع الفرعي",
     cart_ship_note: "مصاريف الشحن بتتحدد حسب المحافظة عند إتمام الطلب (85 / 95 / 110 جنيه).",
     cart_ship_note_digital: "مجاني — طلب رقمي.",
+    cart_ship_note_clothing: "شحن الملابس واللانجيري حسب المحافظة: 90–160 جنيه دفع عند الاستلام، والمحافظات البعيدة دفع مسبق بريد/إيرجنت.",
     checkout_btn: "إتمام الطلب", continue_btn: "متابعة التسوق",
     back_cart: "الرجوع إلى السلة",
     co_name: "الاسم بالكامل", co_name_ph: "مثال: أحمد محمد علي",
@@ -2243,7 +2359,7 @@ function renderCart(){
   });
   document.getElementById("cartSubtotal").textContent = fmt(cartSubtotal());
   var shipNote = document.getElementById("cartShipNote");
-  if (shipNote) shipNote.textContent = isDigitalOnlyCart() ? t("cart_ship_note_digital") : t("cart_ship_note");
+  if (shipNote) shipNote.textContent = isDigitalOnlyCart() ? t("cart_ship_note_digital") : (cartHasClothing() ? t("cart_ship_note_clothing") : t("cart_ship_note"));
 }
 document.getElementById("cartItems").addEventListener("click", function(e){
   var inc = e.target.closest("[data-inc]");
@@ -2339,6 +2455,27 @@ function isDigitalOnlyCart(){
   }
   return true;
 }
+function refreshCheckoutRules(){
+  var gov = govSelect.value;
+  var address = document.getElementById("coAddress").value;
+  var info = cartHasClothing() ? clothingShippingInfo(gov, address) : null;
+  var prepaidClothing = !!(info && info.prepaid);
+  var note = document.getElementById("clothingShipNote");
+  var txt = clothingShipNoteText(gov, address);
+  note.textContent = txt;
+  note.style.display = txt ? "" : "none";
+  document.getElementById("fieldCarrier").style.display = (prepaidClothing && !info.postOnly) ? "" : "none";
+  var codRadio = document.querySelector('input[name="payMethod"][value="cod"]');
+  var noCod = isDigitalOnlyCart() || prepaidClothing;
+  if (codRadio){
+    codRadio.disabled = noCod;
+    if (noCod && codRadio.checked){
+      var voda = document.querySelector('input[name="payMethod"][value="vodafone"]');
+      if (voda) voda.checked = true;
+    }
+  }
+  return prepaidClothing;
+}
 function applyDigitalCheckout(){
   var digitalOnly = isDigitalOnlyCart();
   var form = document.getElementById("orderForm");
@@ -2348,27 +2485,33 @@ function applyDigitalCheckout(){
   note.style.display = digitalOnly ? "" : "none";
   document.getElementById("coGov").required = !digitalOnly;
   document.getElementById("coAddress").required = !digitalOnly;
-  if (digitalOnly){
-    var codRadio = document.querySelector('input[name="payMethod"][value="cod"]');
-    if (codRadio && codRadio.checked){
-      var voda = document.querySelector('input[name="payMethod"][value="vodafone"]');
-      if (voda) voda.checked = true;
-    }
-  }
+  refreshCheckoutRules();
   updateCheckoutSummary();
 }
 function updateCheckoutSummary(){
+  refreshCheckoutRules();
   var sub = cartSubtotal();
   var gov = govSelect.value;
+  var address = document.getElementById("coAddress").value;
   var digitalOnly = isDigitalOnlyCart();
-  var ship = digitalOnly ? 0 : (gov ? shippingFor(gov, SHIP_RATES) : null);
+  var shipInfo = computeShipping(gov, address);
   document.getElementById("coSumProduct").textContent = fmt(sub);
-  document.getElementById("coSumShipping").textContent = digitalOnly ? t("ship_free") : (ship === null ? t("ship_tbd") : fmt(ship));
-  document.getElementById("coSumTotal").textContent = (digitalOnly || ship !== null)
-    ? fmt(sub + (ship || 0))
-    : fmt(sub) + " + " + t("ship_tbd");
+  var shipText;
+  if (digitalOnly) shipText = t("ship_free");
+  else if (!gov) shipText = t("ship_tbd");
+  else if (shipInfo.tbd && shipInfo.known > 0) shipText = fmt(shipInfo.known) + " + الباقي " + t("ship_tbd");
+  else if (shipInfo.tbd) shipText = (shipInfo.carrier === "ergent") ? "مصاريف إيرجنت عند الاستلام" : t("ship_tbd");
+  else shipText = fmt(shipInfo.fee);
+  document.getElementById("coSumShipping").textContent = shipText;
+  document.getElementById("coSumTotal").textContent = digitalOnly
+    ? fmt(sub)
+    : (shipInfo.tbd
+        ? fmt(sub + shipInfo.known) + " + " + ((shipInfo.carrier === "ergent" && shipInfo.known === 0) ? "مصاريف إيرجنت عند الاستلام" : t("ship_tbd"))
+        : fmt(sub + shipInfo.fee));
 }
 govSelect.addEventListener("change", updateCheckoutSummary);
+document.getElementById("coCarrier").addEventListener("change", updateCheckoutSummary);
+document.getElementById("coAddress").addEventListener("input", updateCheckoutSummary);
 
 function setInvalid(id, bad){
   document.getElementById(id).closest(".field").classList.toggle("invalid", bad);
@@ -2411,8 +2554,11 @@ orderForm.addEventListener("submit", function(e){
   });
   if (!items.length) return;
 
-  var ship = digitalOnly ? 0 : (gov ? shippingFor(gov, SHIP_RATES) : null);
+  var shipInfo = computeShipping(gov, address);
+  var ship = digitalOnly ? 0 : shipInfo.fee;
   var total = ship === null ? subtotal : subtotal + ship;
+  var displayTotal = subtotal + (digitalOnly ? 0 : shipInfo.known);
+  var shipNoteText = clothingShipNoteText(gov, address);
   var code = "NS-" + String(Math.floor(100000 + Math.random() * 900000));
 
   var order = {
@@ -2441,8 +2587,10 @@ orderForm.addEventListener("submit", function(e){
   });
   lines.push("--------------------------");
   lines.push("سعر المنتجات: " + fmt(subtotal));
-  lines.push("الشحن: " + (digitalOnly ? "مجاني (طلب رقمي — بدون شحن)" : (ship === null ? "يُحدد عند تأكيد الطلب" : fmt(ship))));
-  lines.push("الإجمالي: " + (digitalOnly ? fmt(total) : (ship === null ? fmt(subtotal) + " + الشحن يُحدد عند التأكيد" : fmt(total))));
+  lines.push("الشحن: " + (digitalOnly ? "مجاني (طلب رقمي — بدون شحن)" : (shipInfo.tbd ? (shipInfo.known > 0 ? fmt(shipInfo.known) + " + الباقي يُحدد عند تأكيد الطلب" : (shipInfo.carrier === "ergent" ? "مصاريف إيرجنت تُدفع عند الاستلام" : "يُحدد عند تأكيد الطلب")) : fmt(ship))));
+  if (shipNoteText) lines.push(shipNoteText);
+  if (shipInfo.carrier) lines.push("طريقة شحن الملابس/اللانجيري: " + (shipInfo.carrier === "post" ? "بريد (200 جنيه محوّلة مع ثمن الأوردر)" : "إيرجنت (المصاريف عند الاستلام)"));
+  lines.push("الإجمالي: " + (digitalOnly ? fmt(total) : (shipInfo.tbd ? fmt(displayTotal) + " + " + (shipInfo.carrier === "ergent" && shipInfo.known === 0 ? "مصاريف إيرجنت عند الاستلام" : "الشحن يُحدد عند التأكيد") : fmt(total))));
   lines.push("طريقة الدفع: " + payMethodLabel());
   lines.push("--------------------------");
   lines.push("الاسم: " + name);
