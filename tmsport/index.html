@@ -246,7 +246,7 @@ footer .fl a{color:#dbe6f7}
  <div class="livebox"><span class="bell">🔔</span><a class="live" href="#tab-matches"><span class="dot"></span> مباشر LIVE ؟</a></div>
 </header>
 <nav class="tabs" id="tabs">
-  <button class="burger" id="burgerBtn" aria-label="قائمة البطولات" title="البطولات">☰</button>
+  <button type="button" class="burger" id="burgerBtn" aria-label="قائمة البطولات" title="البطولات">☰ البطولات</button>
  <button class="active" data-cat="home">الرئيسية</button>
  <button class="today" data-cat="matches">🏆 مباريات اليوم</button>
  <button class="today" data-cat="week">📅 الجدول الأسبوعي</button>
@@ -577,7 +577,7 @@ function tmChanLi(meta){var c=meta.split('·').pop().trim().replace('📺','').t
 <script>
 const d=new Date();
 document.getElementById('today').textContent='☀ القاهرة | '+d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const tabs=document.querySelectorAll('#tabs button');
+const tabs=document.querySelectorAll('#tabs button[data-cat]');
 tabs.forEach(b=>b.onclick=()=>{
  tabs.forEach(x=>x.classList.remove('active'));b.classList.add('active');
  const c=b.dataset.cat;
@@ -976,7 +976,7 @@ function cloneInto(sel,wrap){
 }
 function openTab(cat,customTitle,cards){
  var info=TABS[cat]||{t:customTitle||cat,d:''};
- document.querySelectorAll('#tabs button').forEach(function(b){
+ document.querySelectorAll('#tabs button[data-cat]').forEach(function(b){
   b.classList.toggle('active',b.getAttribute('data-cat')===cat);});
  if(cat==='home'){tabPage.classList.remove('open');tabPage.innerHTML='';
   mainEl.style.display='';window.scrollTo(0,0);return;}
@@ -1049,7 +1049,7 @@ document.addEventListener('click',function(ev){
    else location.hash='news-'+slug;}
  }
 });
-document.querySelectorAll('#tabs button').forEach(function(b){
+document.querySelectorAll('#tabs button[data-cat]').forEach(function(b){
  b.onclick=function(){location.hash='tab-'+b.getAttribute('data-cat');};
 });
 window.addEventListener('hashchange',route);
@@ -1061,7 +1061,7 @@ route();
 })();
 </script>
 <script>/* TM sport instant update check */
-var TM_VER="2027-01-01T13:00+02:00";
+var TM_VER="2027-01-01T12:30+02:00";
 setInterval(function(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  if(d&&d.v&&d.v!==TM_VER&&!document.getElementById('tmupd')){
   var b=document.createElement('button');b.id='tmupd';b.textContent='في أخبار جديدة — دوس للتحديث لحظيًا';
@@ -1183,15 +1183,15 @@ setInterval(function(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).th
 </script>
 
 <style>
-#tabs .burger{font-size:20px;line-height:1;padding:8px 14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);font-weight:900}
-#drawerBack{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1300;background:rgba(6,20,45,.65);display:none}
+#tabs .burger{position:sticky;inset-inline-start:0;z-index:5;flex:0 0 auto;font-size:19px;line-height:1;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);font-weight:900;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#drawerBack{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9998;background:rgba(6,20,45,.7);display:none}
 #drawerBack.open{display:block}
-#drawer{position:fixed;top:0;right:0;bottom:0;z-index:1301;width:min(320px,86vw);background:linear-gradient(180deg,var(--navy),#0e2f68);color:#fff;transform:translateX(105%);transition:transform .25s ease;overflow-y:auto;padding:18px;box-shadow:-8px 0 30px rgba(0,0,0,.4)}
+#drawer{position:fixed;top:0;right:0;bottom:0;z-index:9999;width:min(380px,92vw);background:linear-gradient(180deg,var(--navy),#0e2f68);color:#fff;transform:translateX(105%);transition:transform .25s ease;overflow-y:auto;padding:18px;box-shadow:-8px 0 30px rgba(0,0,0,.4)}
 #drawer.open{transform:translateX(0)}
-#drawer h3{color:var(--gold2);font-size:21px;margin:0 0 4px}
-#drawer .dclose{float:left;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);border:0;border-radius:999px;width:36px;height:36px;font-size:17px;font-weight:900;cursor:pointer}
-#drawer h4{color:var(--gold2);margin:18px 0 8px;font-size:15px;border-bottom:1px solid rgba(201,164,74,.5);padding-bottom:5px}
-#drawer button.ditem{display:block;width:100%;text-align:right;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(201,164,74,.4);border-radius:12px;padding:11px 14px;margin-bottom:8px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+#drawer h3{color:var(--gold2);font-size:26px;margin:0 0 4px}
+#drawer .dclose{float:left;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);border:0;border-radius:999px;width:44px;height:44px;font-size:20px;font-weight:900;cursor:pointer}
+#drawer h4{color:var(--gold2);margin:20px 0 10px;font-size:18px;border-bottom:1px solid rgba(201,164,74,.5);padding-bottom:5px}
+#drawer button.ditem{display:block;width:100%;text-align:right;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(201,164,74,.4);border-radius:14px;padding:15px 16px;margin-bottom:10px;font:inherit;font-weight:900;font-size:17px;cursor:pointer}
 #drawer button.ditem:hover{background:rgba(201,164,74,.25)}
 </style>
 <div id="drawerBack"></div>
