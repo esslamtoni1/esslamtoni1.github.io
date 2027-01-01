@@ -974,14 +974,28 @@ function cloneInto(sel,wrap){
  nodes.forEach(function(n){html+=n.outerHTML});
  return html;
 }
+function filterMain(cat){
+ var kids=[].slice.call(mainEl.children);
+ var mi=kids.indexOf(document.getElementById('matches')),ri=kids.indexOf(document.getElementById('reels')),ti=kids.indexOf(document.getElementById('toni'));
+ kids.forEach(function(el,i){
+  if(el.id==='sched-today'||el.id==='sched-week')return;
+  var keep=true;
+  if(cat==='matches'||cat==='week')keep=(i>=mi&&i<ri);
+  else if(cat==='videos')keep=(i>=ri&&i<ti);
+  el.style.display=keep?'':'none';});
+}
 function openTab(cat,customTitle,cards){
  var info=TABS[cat]||{t:customTitle||cat,d:''};
  document.querySelectorAll('#tabs button[data-cat]').forEach(function(b){
   b.classList.toggle('active',b.getAttribute('data-cat')===cat);});
  if(cat==='home'){tabPage.classList.remove('open');tabPage.innerHTML='';
-  mainEl.style.display='';window.scrollTo(0,0);return;}
+  mainEl.style.display='';filterMain('home');
+  var _st=document.getElementById('sched-today'),_sw=document.getElementById('sched-week');
+  if(_st)_st.style.display='';if(_sw)_sw.style.display='none';
+  document.querySelectorAll('[data-sched]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-sched')==='today')});
+  window.scrollTo(0,0);return;}
  if(cat==='matches'||cat==='week'||cat==='videos'){tabPage.classList.remove('open');tabPage.innerHTML='';
-  mainEl.style.display='';
+  mainEl.style.display='';filterMain(cat);
   if(cat!=='videos'){
    var wk=cat==='week';
    var st=document.getElementById('sched-today'),sw=document.getElementById('sched-week');
@@ -990,8 +1004,7 @@ function openTab(cat,customTitle,cards){
    document.querySelectorAll('[data-sched]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-sched')===(wk?'week':'today'))});
    if(window.tmAutoLive)window.tmAutoLive();
   }
-  var sec=document.getElementById(cat==='videos'?'reels':'matches');
-  if(sec)setTimeout(function(){sec.scrollIntoView({behavior:'smooth'})},60);
+  window.scrollTo(0,0);
   return;}
  var body='';
  if(cat==='matches'){
@@ -1008,12 +1021,9 @@ function openTab(cat,customTitle,cards){
   if(list.length){
    body=(SPORTS[cat]?sportMatches(cat):'')+subdivided(cat,list);
   }else{
-   body='<div class="note">لا توجد أخبار في هذا القسم اليوم بعد، وفور وصول خبر جديد سيُنشر هنا لحظة بلحظة.</div>'
-       +'<h2 class="sec">أحدث الأخبار</h2><div class="grid">'
-       +cardsFor('all-news').slice(0,6).map(function(c){return lazy(c.outerHTML)}).join('')+'</div>';
+   body='<div class="note">لا توجد أخبار في هذا القسم اليوم بعد، وفور وصول خبر جديد سيُنشر هنا لحظة بلحظة.</div>';
   }
  }
- if(cat!=='matches'){body+='<h2 class="sec">المزيد من الأخبار</h2><div class="grid">'+cardsFor('all-news').slice(0,6).map(function(c){return lazy(c.outerHTML)}).join('')+'</div>';}
  tabPage.innerHTML='<div class="thead"><h1>TM <span>SPORT</span> | '+esc(info.t)+'</h1>'
   +(info.d?'<p>'+esc(info.d)+'</p>':'')
   +'<a class="homebtn" href="#tab-home">‹ الرئيسية</a></div>'+body;
@@ -1061,7 +1071,7 @@ route();
 })();
 </script>
 <script>/* TM sport instant update check */
-var TM_VER="2027-01-01T12:30+02:00";
+var TM_VER="2027-01-01T12:41+02:00";
 setInterval(function(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  if(d&&d.v&&d.v!==TM_VER&&!document.getElementById('tmupd')){
   var b=document.createElement('button');b.id='tmupd';b.textContent='في أخبار جديدة — دوس للتحديث لحظيًا';
