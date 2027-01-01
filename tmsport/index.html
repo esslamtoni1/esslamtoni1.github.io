@@ -716,7 +716,7 @@ function subdivided(cat,list){
  defs.forEach(function(d){var g=list.filter(function(c){var slug=c.getAttribute('data-slug');if(used[slug])return false;var txt=c.textContent;var hit=d[1].some(function(k){return txt.indexOf(k)>-1});if(hit)used[slug]=1;return hit});if(g.length)groups.push([d[0],g])});
  var rest=list.filter(function(c){return !used[c.getAttribute('data-slug')]});
  if(rest.length)groups.push(['أخبار أخرى مؤكدة',rest]);
- var chips='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px">'+groups.map(function(g,i){return '<a href="#sub-'+cat+'-'+i+'" style="background:#0B234F;color:#fff;border:1.5px solid #C9A44A;border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px">'+esc(g[0])+' ('+g[1].length+')</a>'}).join('')+'</div>';
+ var chips='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px">'+groups.map(function(g,i){return '<a href="#" onclick="document.getElementById(\'sub-'+cat+'-'+i+'\').scrollIntoView({behavior:\'smooth\'});return false" style="background:#0B234F;color:#fff;border:1.5px solid #C9A44A;border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px">'+esc(g[0])+' ('+g[1].length+')</a>'}).join('')+'</div>';
  return chips+groups.map(function(g,i){return '<h2 class="sec" id="sub-'+cat+'-'+i+'">'+esc(g[0])+'</h2><div class="grid">'+g[1].map(function(c){return c.outerHTML}).join('')+'</div>'}).join('');
 }
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
@@ -806,6 +806,7 @@ function openTab(cat,customTitle,cards){
        +cardsFor('all-news').slice(0,6).map(function(c){return c.outerHTML}).join('')+'</div>';
   }
  }
+ if(cat!=='matches'){body+='<h2 class="sec">المزيد من الأخبار</h2><div class="grid">'+cardsFor('all-news').slice(0,6).map(function(c){return c.outerHTML}).join('')+'</div>';}
  tabPage.innerHTML='<div class="thead"><h1>TM <span>SPORT</span> | '+esc(info.t)+'</h1>'
   +(info.d?'<p>'+esc(info.d)+'</p>':'')
   +'<a class="homebtn" href="#tab-home">‹ الرئيسية</a></div>'+body;
@@ -853,7 +854,7 @@ route();
 })();
 </script>
 <script>/* TM sport instant update check */
-var TM_VER="2027-01-01T11:10+02:00";
+var TM_VER="2027-01-01T11:16+02:00";
 setInterval(function(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  if(d&&d.v&&d.v!==TM_VER&&!document.getElementById('tmupd')){
   var b=document.createElement('button');b.id='tmupd';b.textContent='في أخبار جديدة — دوس للتحديث لحظيًا';
