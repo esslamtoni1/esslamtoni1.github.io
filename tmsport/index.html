@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TM sport — نسخة اختبار</title>
 <style>
-:root{--navy:#0B234F;--navy2:#0B234F;--gold:#C9A44A;--gold2:#e8c85a;--bg:#f4f7fb;--card:#ffffff;--text:#1d2b3a;--muted:#63738a;--line:#dbe4ef;--green:#0e8a4d;--red:#d92d20}
+:root{--navy:#0B234F;--navy2:#0B234F;--gold:#C9A44A;--gold2:#C9A44A;--bg:#f4f7fb;--card:#ffffff;--text:#1d2b3a;--muted:#63738a;--line:#dbe4ef;--green:#0B234F;--red:#d92d20}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
 a{color:inherit;text-decoration:none}
@@ -27,7 +27,7 @@ section.page.active{display:block}
 h2.sec{color:var(--navy);font-size:24px;margin:22px 0 12px;border-inline-start:5px solid var(--gold);padding-inline-start:10px;display:flex;justify-content:space-between;align-items:center}
 h2.sec .more{font-size:14px;color:var(--gold);font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(18,58,109,.06)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(11,35,79,.06)}
 .card .thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#dce9f8,#f7ecc4)}
 .card .body{padding:12px 14px}
 .badge{display:inline-block;background:#e8f0fb;color:var(--navy);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-bottom:8px}
@@ -52,7 +52,7 @@ th{background:var(--navy);color:#fff;padding:11px;text-align:right}
 td{padding:10px 11px;border-top:1px solid var(--line)}
 tr:nth-child(even) td{background:#f7fafd}
 .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.reel{aspect-ratio:9/16;border-radius:16px;background:linear-gradient(160deg,var(--navy),#2b6cb0);color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.reel{aspect-ratio:9/16;border-radius:16px;background:linear-gradient(160deg,var(--navy),#0B234F);color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
 .reel .play{font-size:34px}
 .reel h3{font-size:16px;line-height:1.5}
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
@@ -78,6 +78,24 @@ nav.tabs button{color:#fff}
 nav.tabs button.active{color:var(--navy);background:var(--gold);border-radius:8px 8px 0 0}
 .ticker{background:#fff;border-bottom:1px solid var(--line);color:var(--navy)}
 .ticker b{background:var(--navy);color:var(--gold);border-radius:6px;padding:2px 10px;margin-inline-end:8px}
+
+/* TM SPORT unified identity — chosen shield/header design on every page */
+:root{--navy:#0B234F;--gold:#C9A44A}
+.utility,nav.tabs,footer{background:#0B234F}
+.utility .live,nav.tabs button.active,.search button{background:#C9A44A;color:#0B234F}
+.topbar{background:#ffffff}
+.wordmark{color:#0B234F}.wordmark b{color:#C9A44A}
+h2.sec{color:#0B234F;border-inline-start-color:#C9A44A}
+h2.sec .more{color:#C9A44A}
+.card,.match,table,.logo-card{border-top:3px solid #C9A44A}
+.badge{background:#0B234F;color:#C9A44A}
+.badge.gold{background:#C9A44A;color:#0B234F}
+.filters button{color:#0B234F;border-color:#C9A44A}
+.filters button.active{background:#C9A44A;color:#0B234F}
+th{background:#0B234F;color:#C9A44A}
+.reel{background:linear-gradient(160deg,#0B234F,#0B234F);border:2px solid #C9A44A}
+.ticker b{background:#0B234F;color:#C9A44A}
+.logo-card.selected{border-color:#C9A44A}
 </style>
 </head>
 <body>
@@ -185,9 +203,9 @@ nav.tabs button.active{color:var(--navy);background:var(--gold);border-radius:8p
 <section class="page" id="page-logos">
   <h2 class="sec">لوجو TM SPORT المعتمد — درع كحلي ودهبي</h2>
   <div class="logos">
-    <div class="logo-card" onclick="pick(this)"><svg width="150" height="150" viewBox="0 0 150 150"><path d="M75 8 L132 26 V78 C132 112 106 132 75 144 C44 132 18 112 18 78 V26 Z" fill="#123a6d"/><path d="M75 18 L122 33 V78 C122 105 101 122 75 133 C49 122 28 105 28 78 V33 Z" fill="#ffffff"/><circle cx="75" cy="66" r="24" fill="#ffffff" stroke="#c9a227" stroke-width="4"/><path d="M75 52 l10 8 -4 12 h-12 l-4 -12 Z" fill="#123a6d"/><text x="75" y="122" text-anchor="middle" font-size="19" font-weight="900" fill="#123a6d">TM sport</text></svg><p>1 — درع رسمي كحلي ودهبي، لصورة الصفحة والقناة</p></div>
-    <div class="logo-card" onclick="pick(this)"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="#ffffff" stroke="#123a6d" stroke-width="6"/><circle cx="75" cy="62" r="30" fill="#e8f0fb" stroke="#c9a227" stroke-width="4"/><path d="M75 44 l13 10 -5 15 h-16 l-5 -15 Z" fill="#123a6d"/><text x="75" y="122" text-anchor="middle" font-size="21" font-weight="900" fill="#123a6d">TM sport</text></svg><p>2 — دائري أبيض خفيف، للموبايل والسوشيال</p></div>
-    <div class="logo-card" onclick="pick(this)"><svg width="230" height="150" viewBox="0 0 230 150"><rect x="8" y="38" width="74" height="74" rx="16" fill="#c9a227"/><text x="45" y="88" text-anchor="middle" font-size="36" font-weight="900" fill="#0d2c54">TM</text><text x="92" y="88" font-size="38" font-weight="900" fill="#123a6d">sport</text><rect x="92" y="98" width="120" height="6" rx="3" fill="#c9a227"/></svg><p>3 — أفقي للموقع والبانر، وهو المستخدم في الهيدر</p></div>
+    <div class="logo-card" onclick="pick(this)"><svg width="150" height="150" viewBox="0 0 150 150"><path d="M75 8 L132 26 V78 C132 112 106 132 75 144 C44 132 18 112 18 78 V26 Z" fill="#0B234F"/><path d="M75 18 L122 33 V78 C122 105 101 122 75 133 C49 122 28 105 28 78 V33 Z" fill="#ffffff"/><circle cx="75" cy="66" r="24" fill="#ffffff" stroke="#C9A44A" stroke-width="4"/><path d="M75 52 l10 8 -4 12 h-12 l-4 -12 Z" fill="#0B234F"/><text x="75" y="122" text-anchor="middle" font-size="19" font-weight="900" fill="#0B234F">TM sport</text></svg><p>1 — درع رسمي كحلي ودهبي، لصورة الصفحة والقناة</p></div>
+    <div class="logo-card" onclick="pick(this)"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="#ffffff" stroke="#0B234F" stroke-width="6"/><circle cx="75" cy="62" r="30" fill="#e8f0fb" stroke="#C9A44A" stroke-width="4"/><path d="M75 44 l13 10 -5 15 h-16 l-5 -15 Z" fill="#0B234F"/><text x="75" y="122" text-anchor="middle" font-size="21" font-weight="900" fill="#0B234F">TM sport</text></svg><p>2 — دائري أبيض خفيف، للموبايل والسوشيال</p></div>
+    <div class="logo-card" onclick="pick(this)"><svg width="230" height="150" viewBox="0 0 230 150"><rect x="8" y="38" width="74" height="74" rx="16" fill="#C9A44A"/><text x="45" y="88" text-anchor="middle" font-size="36" font-weight="900" fill="#0B234F">TM</text><text x="92" y="88" font-size="38" font-weight="900" fill="#0B234F">sport</text><rect x="92" y="98" width="120" height="6" rx="3" fill="#C9A44A"/></svg><p>3 — أفقي للموقع والبانر، وهو المستخدم في الهيدر</p></div>
   </div>
   <p class="note" id="pick-note">دوس على اللوجو اللي يعجبك يا إسلام، ومفيش اعتماد من غير اختيارك.</p>
 </section>
