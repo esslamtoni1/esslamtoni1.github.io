@@ -620,7 +620,7 @@ img{max-width:100%}
 <script>
 (function(){
 var DETAILS={
-mccarthy:{body:[
+mccarthy:{reel:'https://facebook.com/reel/926438710531898/',yt:'https://youtube.com/shorts/fCo5Y7TdWZc',body:[
  'أعلن نادي المريخ السوداني، اليوم الجمعة، تعيين المدرب الجنوب أفريقي بيني مكارثي مديرًا فنيًا للفريق، بعقد يمتد عامًا واحدًا قابلًا للتجديد.',
  'ويأتي التعيين بعد أسابيع من رحيل مكارثي عن منتخب كينيا، الذي تولى قيادته في مارس 2025، قبل أن ينهي الاتحاد الكيني مهمته مطلع ديسمبر الماضي، وقد رفض المدرب عرضًا للعودة إلى الدوري الجنوب أفريقي عبر ديربان سيتي مفضلًا تجربة المريخ.',
  'ويملك مكارثي خبرة أوروبية بارزة؛ فقد عمل مدربًا للمهاجمين في مانشستر يونايتد تحت قيادة إريك تن هاج، وتوج لاعبًا بدوري أبطال أوروبا مع بورتو عام 2004.',
@@ -678,6 +678,25 @@ var TABS={
 'matches':{t:'مباريات اليوم',d:'مباريات اليوم بتوقيت القاهرة، وأين تشاهد قانونيًا عند الناقل صاحب الحق.'},
 'all-news':{t:'كل الأخبار المؤكدة',d:'كل أخبار TM sport المؤكدة في مكان واحد.'}
 };
+
+var SUBS={
+'egyptian':[['الأهلي',['الأهلي']],['الزمالك',['الزمالك']],['الدوري المصري',['الدوري المصري','إنبي','بيراميدز','البنك الأهلي']],['كأس مصر',['كأس مصر']],['منتخب مصر',['منتخب مصر','الفراعنة']],['انتقالات مصرية',['انتقال','تعاقد','صفقة','يضم','يرحل']]],
+'arab-leagues':[['الدوري السعودي',['السعودي','الهلال','النصر','الاتحاد','التعاون','الأهلي السعودي']],['دوريات الخليج',['الإماراتي','القطري','الكويتي','العماني','البحريني']],['شمال أفريقيا',['المغربي','التونسي','الجزائري','الليبي','المريخ','الهلال السوداني']],['انتقالات عربية',['انتقال','تعاقد','صفقة']]],
+'caf':[['دوري أبطال أفريقيا',['أبطال أفريقيا']],['الكونفدرالية',['الكونفدرالية']],['أمم أفريقيا',['أمم أفريقيا']],['أندية أفريقية',['المريخ','الهلال السوداني','صن داونز','الترجي','الوداد']]],
+'european':[['ريال مدريد وبرشلونة',['ريال مدريد','برشلونة']],['دوري أبطال أوروبا',['أبطال أوروبا']],['الدوري الإنجليزي',['الإنجليزي','أرسنال','ليفربول','مانشستر','تشيلسي','توتنهام']],['باقي أوروبا',['نابولي','بايرن','باريس','يوفنتوس','ميلان']]],
+'world-leagues':[['الدوري الإنجليزي',['الإنجليزي','أرسنال','ليفربول','مانشستر','تشيلسي','ليدز']],['الدوري الإسباني',['الإسباني','ريال مدريد','برشلونة','أتلتيكو']],['الدوري الإيطالي',['الإيطالي','نابولي','يوفنتوس','ميلان','إنتر']],['دوريات أخرى',['الألماني','الفرنسي','البرتغالي','الهولندي']]],
+'transfers':[['صفقات رسمية',['رسميًا','رسميا','أعلن','تعاقد','يضم']],['انتقالات مصرية',['الأهلي','الزمالك','بيراميدز']],['انتقالات أوروبية',['ريال مدريد','برشلونة','نابولي','أرسنال','ليفربول']],['انتقالات عربية',['السعودي','الهلال','النصر','المريخ']]],
+'all-news':[['بطولات مصرية',['الأهلي','الزمالك','الدوري المصري','كأس مصر']],['دوريات عربية',['السعودي','المريخ']],['أوروبا والعالم',['ريال مدريد','الإنجليزي','نابولي','أرسنال']],['سوق الانتقالات',['انتقال','تعاقد','صفقة']]]
+};
+function subdivided(cat,list){
+ var defs=SUBS[cat]; if(!defs||list.length<2) return '<div class="grid">'+list.map(function(c){return c.outerHTML}).join('')+'</div>';
+ var used={},groups=[];
+ defs.forEach(function(d){var g=list.filter(function(c){var slug=c.getAttribute('data-slug');if(used[slug])return false;var txt=c.textContent;var hit=d[1].some(function(k){return txt.indexOf(k)>-1});if(hit)used[slug]=1;return hit});if(g.length)groups.push([d[0],g])});
+ var rest=list.filter(function(c){return !used[c.getAttribute('data-slug')]});
+ if(rest.length)groups.push(['أخبار أخرى مؤكدة',rest]);
+ var chips='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px">'+groups.map(function(g,i){return '<a href="#sub-'+cat+'-'+i+'" style="background:#0B234F;color:#fff;border:1.5px solid #C9A44A;border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px">'+esc(g[0])+' ('+g[1].length+')</a>'}).join('')+'</div>';
+ return chips+groups.map(function(g,i){return '<h2 class="sec" id="sub-'+cat+'-'+i+'">'+esc(g[0])+'</h2><div class="grid">'+g[1].map(function(c){return c.outerHTML}).join('')+'</div>'}).join('');
+}
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function storyEl(slug){return document.querySelector('.story[data-slug="'+slug+'"]')}
 function titleOf(el){var h=el.querySelector('h1,h3');return h?h.textContent.trim():''}
@@ -758,7 +777,7 @@ function openTab(cat,customTitle,cards){
  }else{
   var list=cards||cardsFor(cat);
   if(list.length){
-   body='<div class="grid">'+list.map(function(c){return c.outerHTML}).join('')+'</div>';
+   body=subdivided(cat,list);
   }else{
    body='<div class="note">لا توجد أخبار مؤكدة في هذا القسم اليوم بعد، وفور وصول خبر مؤكد سيُنشر هنا لحظة بلحظة.</div>'
        +'<h2 class="sec">أحدث الأخبار المؤكدة</h2><div class="grid">'
