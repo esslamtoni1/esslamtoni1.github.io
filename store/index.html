@@ -2786,21 +2786,47 @@ if(!seen)req('hit',KEY+'-'+day,null);
 })();
 </script>
 
-<!-- tm-fixed-header-v1: logo + header fixed on every page/tab (2027-01-01) -->
-<style id="tm-fixed-header-v1">
-html,body{overflow-x:clip!important}
-body>header,header.nav,header.site-header,.tm-topbar{position:sticky!important;top:0!important;z-index:1000!important;box-shadow:0 8px 24px rgba(11,35,79,.18)}
-#mainNav{position:sticky!important;top:var(--tm-head-h,0px)!important;z-index:999!important}
-header.tm-compact{padding-top:6px!important;padding-bottom:6px!important}
-header.tm-compact h1,header.tm-compact .sub{display:none!important}
+<!-- tm-fixed-header-v2 repair 2027-01-01: compact actually triggers, header below drawer/modal, readable on navy, fits Honor Play width -->
+<style id="tm-fixed-header-v2">
+html,body{overflow-x:clip!important;max-width:100%}
+img{max-width:100%}
+html{scroll-padding-top:calc(var(--tm-head-h,120px) + 12px)}
+body>header,header.nav,header.site-header,.tm-topbar{position:sticky!important;top:0!important;z-index:60!important;box-shadow:0 8px 24px rgba(11,35,79,.18)}
+/* injected theme painted every nav navy + dark brand text on navy: restore readability */
+header .brand span{color:#fff!important}
+header nav.main-nav,header .mobile-nav{background:transparent!important;border-bottom:0!important}
+header .mobile-nav a{color:#fff!important}
+header .mobile-nav a.active{background:#C9A44A!important;color:#0B234F!important;border-color:#C9A44A!important}
+header .util-bar{border-bottom:0!important}
+header .btn-bag{background:#C9A44A!important;color:#0B234F!important}
+header .btn-app,header .lang-cycle{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.45)!important}
+.chip.active{background:#0B234F!important;color:#fff!important;border-color:#0B234F!important}
+.aud-tab.active{background:#0B234F!important;color:#fff!important;border-color:#0B234F!important}
+/* compact on scroll (was dead: it waited for a #mainNav that does not exist here) */
+header.site-header{transition:padding .2s ease}
+header.tm-compact .util-bar{display:none!important}
+header.tm-compact .header-row{padding-top:6px!important;padding-bottom:6px!important}
+header.tm-compact .brand img{width:30px!important;height:30px!important}
+header.tm-compact .mobile-nav .wrap{padding-top:4px!important;padding-bottom:4px!important}
+header.tm-compact .mobile-nav a{padding:4px 10px!important;font-size:13px!important}
+@media(max-width:640px){
+ .header-row{gap:8px!important}
+ header .btn-app{display:none!important}
+ header .lang-cycle{width:34px!important;height:34px!important}
+ header .brand span{font-size:16px!important}
+ .util-bar .wrap{gap:6px!important}
+ .util-text{font-size:12px}
+}
 </style>
 <script>
-(function(){var h=document.querySelector('body>header,header.nav,header.site-header,.tm-topbar');if(!h)return;
+(function(){var h=document.querySelector('header.site-header,body>header,header.nav,.tm-topbar');if(!h)return;
 function sync(){document.documentElement.style.setProperty('--tm-head-h',h.offsetHeight+'px');}
-var nav=document.getElementById('mainNav');
-function onScroll(){if(nav){h.classList.toggle('tm-compact',window.scrollY>10);}sync();}
-window.addEventListener('scroll',onScroll,{passive:true});
-window.addEventListener('resize',sync);sync();})();
+function setC(on){h.classList.toggle('tm-compact',!!on);sync();setTimeout(sync,240);}
+window.addEventListener('scroll',function(){var y=window.scrollY,on=h.classList.contains('tm-compact');
+ if(!on&&y>140)setC(true);else if(on&&y<40)setC(false);},{passive:true});
+window.addEventListener('resize',sync);
+if(window.ResizeObserver)new ResizeObserver(sync).observe(h);
+sync();})();
 </script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<!-- tmsport v13 fixed logo+header on every tab and article 2027-01-01 -->
+<!-- tmsport v14 fixed-header repair (was v13 fixed) logo+header on every tab and article 2027-01-01 -->
 <title>TM SPORT — موقعك الرياضي الأول</title>
 <meta name="description" content="TM sport: أخبار كرة مؤكدة بصور حقيقية، مباريات اليوم، انتقالات ومقاطع.">
 <style>
@@ -236,7 +236,7 @@ footer .fl a{color:#dbe6f7}
  <div class="livebox"><span class="bell">🔔</span><a class="live" href="#tab-matches"><span class="dot"></span> مباشر LIVE ؟</a></div>
 </header>
 <nav class="tabs" id="tabs">
- <button class="active" data-cat="all">الرئيسية</button>
+ <button class="active" data-cat="home">الرئيسية</button>
  <button data-cat="egypt">الدوري المصري</button>
  <button data-cat="africa">دوري أبطال أفريقيا</button>
  <button data-cat="england">الدوري الإنجليزي</button>
@@ -590,13 +590,20 @@ for(var i=0;i<btns.length;i++){(function(btn){btn.addEventListener('click',funct
 #articlePage .bar{top:var(--chrome-h)}
 main,#tabPage{scroll-margin-top:calc(var(--chrome-h) + 8px)}
 @media(max-width:640px){
- .site-head.compact header{padding:6px 12px}
- .site-head.compact .brand img.shield{height:42px}
- .site-head.compact .wordmark .tm{font-size:20px}
- .site-head.compact .wordmark .tm span{font-size:16px}
- .site-head.compact .search{display:none}
- .site-head.compact .live{padding:6px 10px}
+ .site-head.compact header{padding:4px 12px;gap:6px 8px}
+ .site-head.compact .brand img.shield{height:36px}
+ .site-head.compact .wordmark .tm{font-size:18px}
+ .site-head.compact .wordmark .tm span{font-size:14px}
+ .site-head.compact .search,.site-head.compact .bell{display:none}
+ .site-head.compact .live{padding:5px 9px;font-size:11px}
+ .site-head.compact nav.tabs{padding:4px 8px}
+ .site-head.compact nav.tabs button{padding:5px 9px;font-size:12px}
 }
+/* v14 repair: no horizontal scroll, anchors clear of sticky head */
+html,body{overflow-x:clip;max-width:100%}
+img{max-width:100%}
+[id]{scroll-margin-top:calc(var(--chrome-h) + 10px)}
+@media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 </style>
 <section id="tabPage" aria-live="polite"></section>
 <div id="articlePage" role="dialog" aria-modal="true"></div>
@@ -669,9 +676,13 @@ var mainEl=document.querySelector('main');
 /* v13: keep logo+header fixed above tabs and articles */
 var chrome=document.getElementById('siteHead');
 function syncChrome(){if(chrome)document.documentElement.style.setProperty('--chrome-h',chrome.offsetHeight+'px');}
-function setCompact(on){if(!chrome)return;chrome.classList.toggle('compact',!!on);syncChrome();}
-window.addEventListener('scroll',function(){if(!article.classList.contains('open'))setCompact(window.scrollY>10);},{passive:true});
+function setCompact(on){if(!chrome)return;chrome.classList.toggle('compact',!!on);syncChrome();setTimeout(syncChrome,240);}
+/* hysteresis: shrinking at 10px made the head flicker/oscillate on mobile */
+window.addEventListener('scroll',function(){if(article.classList.contains('open')||!chrome)return;
+ var y=window.scrollY,on=chrome.classList.contains('compact');
+ if(!on&&y>140)setCompact(true);else if(on&&y<40)setCompact(false);},{passive:true});
 window.addEventListener('resize',syncChrome);
+if(window.ResizeObserver&&chrome)new ResizeObserver(syncChrome).observe(chrome);
 syncChrome();
 
 function openArticle(slug){
@@ -701,7 +712,7 @@ function openArticle(slug){
  document.getElementById('artBack').onclick=function(){if(history.length>1)history.back();else location.hash='tab-home'};
  return true;
 }
-function closeArticle(){article.classList.remove('open');document.body.style.overflow='';setCompact(window.scrollY>10);}
+function closeArticle(){article.classList.remove('open');document.body.style.overflow='';setCompact(window.scrollY>40);}
 function cardsFor(cat){
  var out=[],seen={};
  document.querySelectorAll('#newsGrid .card.story, .hero .story').forEach(function(c){
