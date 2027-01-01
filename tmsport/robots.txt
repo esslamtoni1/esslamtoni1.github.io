@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://esslamtoni1.github.io/tmsport/sitemap.xml
