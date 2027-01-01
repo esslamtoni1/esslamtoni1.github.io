@@ -502,14 +502,14 @@ function openArticle(slug){
  article.innerHTML='<div class="sheet"><div class="bar"><button class="back" id="artBack">‹ رجوع</button><b>TM SPORT</b></div>'
   +(img?'<img class="heroimg" src="'+img+'" alt="">':'')
   +'<div class="body"><span class="badge">'+esc(badgeOf(el))+'</span>'
-  +'<h1>'+esc(titleOf(el))+'</h1><div class="src">🕐 خبر مؤكد | '+esc(d.src)+'</div>'
+  +'<h1>'+esc(titleOf(el))+'</h1>'
   +d.body.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')
   +'<div class="actions">'
   +(d.reel?'<a href="'+d.reel+'" target="_blank" rel="noopener">▶ شاهد الريل</a>':'')
   +(d.yt?'<a class="navybtn" href="'+d.yt+'" target="_blank" rel="noopener">▶ شاهد الشورت</a>':'')
   +'<a class="navybtn" href="https://wa.me/?text='+encodeURIComponent(titleOf(el)+' — TM SPORT '+location.href.split('#')[0]+'#news-'+slug)+'" target="_blank" rel="noopener">شارك واتساب</a>'
   +'<a href="#tab-all-news">كل الأخبار</a></div>'
-  +'<div class="rel"><h2>أخبار تانية مؤكدة</h2>'+rel+'</div>'
+  +'<div class="rel"><h2>المزيد من الأخبار</h2>'+rel+'</div>'
   +'</div></div>';
  article.classList.add('open');article.scrollTop=0;
  document.body.style.overflow='hidden';
