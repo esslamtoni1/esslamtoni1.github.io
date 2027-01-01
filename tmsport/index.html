@@ -366,7 +366,7 @@ document.querySelectorAll('.hot[data-goto]').forEach(function(h){
 <div class="lcscore"><span id="lchome"></span><span class="lcclock" id="lcclock">—</span><span id="lcaway"></span></div>
 <ul id="lctimeline"></ul>
 <button class="lcclose" onclick="document.getElementById('livecentre').classList.remove('open')">إغلاق مركز المباراة</button></div>
-<div id="sched-today"><h3 class="dayhead">اليوم — الجمعة 1 يناير 2027</h3>
+<div id="sched-today"><h3 class="dayhead">اليوم — الجمعة 1 يناير 2027</h3><p class="lcmeta">جدول البث بتوقيت القاهرة — آخر تحديث 11:10 صباحًا، والحالة والعد التنازلي يتحدثان لحظيًا كل 30 ثانية. المشاهدة لدى القناة صاحبة الحقوق.</p>
 <div class="match" data-kick="2027-01-01T14:50:00+02:00"><span class="t">أبها</span><span><span class="s">14:50</span><br><span class="w">دوري روشن السعودي — الجولة 17 · ثمانية 3</span><br><span class="st">لم تبدأ</span></span><span class="t">الفتح</span></div>
 <div class="match" data-kick="2027-01-01T16:00:00+02:00"><span class="t">نيوم</span><span><span class="s">16:00</span><br><span class="w">دوري روشن السعودي — الجولة 17 · ثمانية 2</span><br><span class="st">لم تبدأ</span></span><span class="t">الأهلي السعودي</span></div>
 <div class="match" data-kick="2027-01-01T17:00:00+02:00"><span class="t">الأهلي</span><span><span class="s">17:00</span><br><span class="w">كأس مصر — دور الـ16 · استاد السلام · ON Sport</span><br><span class="st">لم تبدأ</span></span><span class="t">منتخب السويس بتروجت</span></div>
@@ -851,5 +851,14 @@ document.querySelectorAll('.story .bd').forEach(function(bd){
  m.textContent='اقرأ الخبر كاملًا ‹';bd.appendChild(m);});
 route();
 })();
+</script>
+<script>/* TM sport instant update check */
+var TM_VER="2027-01-01T11:10+02:00";
+setInterval(function(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+ if(d&&d.v&&d.v!==TM_VER&&!document.getElementById('tmupd')){
+  var b=document.createElement('button');b.id='tmupd';b.textContent='في أخبار جديدة — دوس للتحديث لحظيًا';
+  b.style.cssText='position:fixed;bottom:16px;right:16px;left:16px;z-index:9999;background:#C9A44A;color:#0B234F;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:16px;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;font-family:inherit';
+  b.onclick=function(){location.reload()};document.body.appendChild(b);}
+}).catch(function(){})},60000);
 </script>
 </body></html>
