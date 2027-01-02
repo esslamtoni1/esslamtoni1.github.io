@@ -1228,7 +1228,7 @@ route();
 })();
 </script>
 <script>/* TM sport instant update check */
-var TM_VER="2027-01-02T16:22+02:00";
+var TM_VER="2027-01-02T18:20+02:00";
 setInterval(function(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  if(d&&d.v&&d.v!==TM_VER&&!document.getElementById('tmupd')){
   var b=document.createElement('button');b.id='tmupd';b.textContent='في أخبار جديدة — دوس للتحديث لحظيًا';
@@ -1842,6 +1842,46 @@ h2.sec .more{margin-inline-start:auto;background:linear-gradient(180deg,var(--na
    if(ev.target.closest&&ev.target.closest('[data-bclose]')){bar.remove();document.body.style.paddingBottom='0';clearInterval(btimer);}
   });
  }
+})();
+</script>
+<script>/* TM sport dynamic feed: news/live from Railway API, embedded content is fallback */
+(function(){
+ var API='https://tm-team-chat-production.up.railway.app/api/sport/feed';
+ function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function render(d){
+  if(!d)return;
+  var grid=document.getElementById('newsGrid');
+  (d.news||[]).slice().reverse().forEach(function(n){
+   if(!n.slug||document.querySelector('.story[data-slug="'+n.slug+'"]'))return;
+   var a=document.createElement('article');
+   a.className='card story';a.setAttribute('data-cat',n.cat||'world-leagues');
+   a.setAttribute('data-slug',n.slug);a.setAttribute('data-teams',n.teams||n.title||'');
+   a.innerHTML=(n.img?'<div class="ph"><img src="'+esc(n.img)+'" alt=""></div>':'')
+    +'<div class="bd">'+(n.catLabel?'<span class="catlab">'+esc(n.catLabel)+'</span>':'')
+    +'<h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p>'
+    +(n.date?'<div class="meta">'+esc(n.date)+'</div>':'')
+    +'<span class="readmore">اقرأ الخبر كاملًا ‹</span></div>';
+   if(grid)grid.insertBefore(a,grid.firstChild);
+   var track=document.querySelector('.ticker .track');
+   if(track&&!track.querySelector('a[href="#news-'+n.slug+'"]')){
+    var t=document.createElement('a');t.href='#news-'+n.slug;t.textContent=n.title;
+    track.insertBefore(t,track.firstChild);
+   }
+  });
+  if(d.live&&d.live.length){
+   var box=document.getElementById('dynLive');
+   if(!box){box=document.createElement('div');box.id='dynLive';
+    box.style.cssText='background:#0B234F;color:#fff;border:1.5px solid #C9A44A;border-radius:14px;padding:12px 16px;margin:12px 0;font-weight:700;line-height:1.9';
+    var h=document.getElementById('matches');
+    if(h&&h.parentNode)h.parentNode.insertBefore(box,h.nextSibling);}
+   box.innerHTML=d.live.map(function(m){
+    return '<div>🔴 '+esc(m.match)+' <b style="color:#C9A44A">'+esc(m.score)+'</b> '+esc(m.status)
+     +(m.channel?' · 📺 '+esc(m.channel):'')+(m.note?'<br><span style="font-weight:400">'+esc(m.note)+'</span>':'')+'</div>';
+   }).join('');
+  }
+ }
+ function load(){fetch(API+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(render).catch(function(){});}
+ load();setInterval(load,60000);
 })();
 </script>
 </body></html>
