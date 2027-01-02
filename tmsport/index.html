@@ -470,6 +470,10 @@ document.querySelectorAll('.hot[data-goto]').forEach(function(h){
 <div class="match" data-kick="2027-01-02T19:30:00+02:00"><span class="t">بورنموث</span><span><span class="s">19:30</span><br><span class="w">الدوري الإنجليزي — الجولة 19 · beIN SPORTS</span><br><span class="st">لم تبدأ</span></span><span class="t">أستون فيلا</span></div>
 <div class="match" data-kick="2027-01-02T20:00:00+02:00"><span class="t">الزمالك</span><span><span class="s">20:00</span><br><span class="w">🏀 دوري السوبر لكرة السلة — الجولة 5 · صالة الزمالك بميت عقبة</span><br><span class="st">لم تبدأ — قمة السلة</span></span><span class="t">الأهلي</span></div>
 <div class="match" data-kick="2027-01-02T22:00:00+02:00"><span class="t">إسبانيول</span><span><span class="s">22:00</span><br><span class="w">الدوري الإسباني — الجولة 18 · beIN SPORTS</span><br><span class="st">لم تبدأ — ديربي كتالونيا</span></span><span class="t">برشلونة</span></div>
+
+<div class="match" data-kick="2027-01-01T17:00:00+02:00" data-events="انتهت — الأهلي 2-0 منتخب السويس بتروجت|الدقيقة 115 — حسين الشحات من ركلة جزاء بعد العودة لتقنية الفيديو|الدقيقة 120+1 — سفيان بنجديدة"><span class="t">الأهلي</span><span><span class="s">2 - 0</span><br><span class="w">كأس مصر — دور الـ16 · استاد السلام · ON Sport</span><br><span class="st">انتهت</span></span><span class="t">منتخب السويس بتروجت</span></div>
+<div class="match" data-kick="2027-01-01T18:30:00+02:00" data-events="انتهت — النصر 0-1 الهلال|الدقيقة 29 — سلطان مندش بصناعة كريسينسيو سامرفيل"><span class="t">النصر</span><span><span class="s">0 - 1</span><br><span class="w">دوري روشن السعودي — الجولة 17 · ثمانية 1</span><br><span class="st">انتهت</span></span><span class="t">الهلال</span></div>
+<div class="match" data-kick="2027-01-01T22:00:00+02:00" data-events="انتهت — ليدز يونايتد 3-1 إيفرتون|الدقيقة 9 — أوكافور|الدقيقة 24 — لونغستاف|الدقيقة 45+1 — كالفيرت ليوين|الدقيقة 80 — ألكاراز"><span class="t">ليدز يونايتد</span><span><span class="s">3 - 1</span><br><span class="w">الدوري الإنجليزي — الجولة 19 · beIN SPORTS</span><br><span class="st">انتهت</span></span><span class="t">إيفرتون</span></div>
 </div> <div id="sched-week" style="display:none">
 <h3 class="dayhead">السبت 2 يناير 2027</h3>
 <div class="match" data-kick="2027-01-02T14:30:00+02:00" data-events="جارية الآن — برايتون 3-2 مانشستر يونايتد|الدقيقة 69 — هدف التقدم لبرايتون: دييغو غوميز بصناعة جورجينيو روتر|الدقيقة 51 — هدف التعادل لمانشستر يونايتد: برايان مبويمو برأسية بصناعة باتريك دورغو|الدقيقة 49 — هدف لبرايتون: جاك هينشلوود بصناعة فيردي كاديوغلو|الدقيقة 47 — هدف التعادل لمانشستر يونايتد: باسكال سترويك بالخطأ في مرماه بعد عرضية نصير مزراوي|الدقيقة 9 — هدف لبرايتون: ماكسيم دي كويبر بصناعة تشيما أندريس، سددها في سقف المرمى|التشكيل الرسمي لمانشستر يونايتد: لامنس، مزراوي، ماغواير، مارتينيز، دالوت، تيليمانس، ماينو، مبويمو، فرنانديز، دورغو، راشفورد|التشكيل الرسمي لبرايتون: فيربروغن، سترويك، هينشلوود، غروس، تشيما أندريس، كوستولاس، بوسكالي، كاديوغلو، غوميز، دي كويبر، فوسكوفيتش"><span class="t">برايتون</span><span><span class="s">3 - 2</span><br><span class="w">الدوري الإنجليزي — الجولة 19 · beIN SPORTS 1</span><br><span class="st">جارية الآن — دييغو غوميز تقدم لبرايتون في الدقيقة 69</span></span><span class="t">مانشستر يونايتد</span></div>
@@ -540,8 +544,8 @@ function tmChanLi(meta){var c=meta.split('·').pop().trim().replace('📺','').t
  function openCentre(el,noScroll){
   var teams=el.querySelectorAll('.t'),meta=el.querySelector('.w').textContent,
       kick=new Date(el.getAttribute('data-kick')).getTime();
-  document.getElementById('lchome').textContent=teams[0].textContent;
-  document.getElementById('lcaway').textContent=teams[1].textContent;
+  document.getElementById('lchome').textContent=teams[0].textContent.replace('★','').trim();
+  document.getElementById('lcaway').textContent=teams[1].textContent.replace('★','').trim();
   document.getElementById('lcmeta').textContent=meta+' · بتوقيت القاهرة · اضغط أي مباراة لمتابعتها كتابيًا لحظة بلحظة';
   var box=document.getElementById('livecentre');box.classList.add('open');
   function render(){
@@ -1212,7 +1216,7 @@ route();
 })();
 </script>
 <script>/* TM sport instant update check */
-var TM_VER="2027-01-02T15:58+02:00";
+var TM_VER="2027-01-02T16:16+02:00";
 setInterval(function(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  if(d&&d.v&&d.v!==TM_VER&&!document.getElementById('tmupd')){
   var b=document.createElement('button');b.id='tmupd';b.textContent='في أخبار جديدة — دوس للتحديث لحظيًا';
@@ -1256,8 +1260,8 @@ setInterval(function(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).th
  function openModal(el){
   var teams=el.querySelectorAll('.t'),meta=el.querySelector('.w').textContent,
       kick=new Date(el.getAttribute('data-kick')).getTime(),sp=sportOf(el),dur=DUR[sp]||115;
-  document.getElementById('mmHome').textContent=teams[0].textContent;
-  document.getElementById('mmAway').textContent=teams[1].textContent;
+  document.getElementById('mmHome').textContent=teams[0].textContent.replace('★','').trim();
+  document.getElementById('mmAway').textContent=teams[1].textContent.replace('★','').trim();
   document.getElementById('mmMeta').textContent=meta+' · بتوقيت القاهرة · اضغط أي مباراة لمتابعتها كتابيًا لحظة بلحظة';
   modal.classList.add('open');document.body.style.overflow='hidden';
   function render(){
@@ -1391,6 +1395,188 @@ nav.tabs button{flex:0 0 auto}
    window.scrollTo({top:0,behavior:'smooth'});
   });
  });
+})();
+</script>
+
+<!-- tm-ideas-v1: match filters, competition groups, favourite teams, compact details, dark mode -->
+<style>
+.schedtools{display:none}
+.tmfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.tmfilter button{border:1.5px solid var(--gold);background:#fff;color:var(--navy);font:inherit;font-weight:900;border-radius:999px;padding:7px 18px;cursor:pointer;font-size:14px}
+.tmfilter button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy)}
+.tmfilter button.liveonly.on{background:var(--red);border-color:var(--red);color:#fff}
+.tmfilter select{border:1.5px solid var(--gold);background:#fff;color:var(--navy);font:inherit;font-weight:800;border-radius:999px;padding:7px 14px;font-size:14px;max-width:100%}
+.comphead{color:#fff;background:linear-gradient(90deg,var(--navy),#0e2f68);border-inline-start:5px solid var(--gold);border-radius:10px;padding:8px 14px;font-size:16px;font-weight:900;margin:16px 0 10px}
+.match{padding:11px 14px;margin-bottom:9px}
+.match .t{font-size:17px}
+.starbtn{background:none;border:0;cursor:pointer;font-size:17px;line-height:1;color:#b9c6da;padding:2px 4px;vertical-align:-2px}
+.starbtn.fav{color:var(--gold)}
+.mdetails{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:9px;font-size:14px;font-weight:700;color:#43536b;text-align:start;line-height:1.9}
+.mdetails .channame{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:900;color:var(--navy)}
+.match .w .channame{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.detbtn{display:inline-block;margin-top:5px;margin-inline-start:6px;border:1.5px solid var(--gold);background:#fff;color:var(--navy);font:inherit;font-size:12px;font-weight:900;border-radius:999px;padding:2px 12px;cursor:pointer}
+.tmempty{background:#fff8e6;border:1px solid #f0dfae;color:#7a5b00;border-radius:12px;padding:14px 16px;font-weight:800;text-align:center}
+@media(max-width:640px){.match{padding:10px 8px}.match .t{font-size:15px}.tmfilter button{padding:6px 13px;font-size:13px}.comphead{font-size:15px}}
+@media(prefers-color-scheme:dark){
+ body{background:linear-gradient(180deg,#071831,#0B234F);color:#eaf0fa}
+ .wrap{background:#0d2650;border-color:rgba(201,164,74,.35)}
+ header{background:linear-gradient(180deg,#0d2650,#0B234F)}
+ .wordmark .tm b,.wordmark .tm span{color:#fff}
+ .wordmark small{color:#dbe6f7}
+ .search{background:#071831}.search input{color:#fff}
+ .bell{background:#071831}
+ .ticker{border-bottom-color:rgba(201,164,74,.3)}
+ .ticker .track{color:var(--gold2)}
+ h2.sec{color:#fff}
+ .card,.side-card,.teams,.plat,.linklist a,.match{background:#10294f;border-color:rgba(201,164,74,.28)}
+ .card h3,.side-card h3,.plat h3,.linklist a,.teams .all,.team,.match .t,.dayhead{color:#fff}
+ .card p,.plat p,.mdetails{color:#c9d7ee}
+ .card .meta,.side-card .meta,.match .w,.linklist a small{color:#a9bcd8}
+ .match .s{color:var(--gold2)}
+ .match .st{background:#071831;color:#dbe6f7}
+ .match.live .st{background:var(--red);color:#fff}
+ .tmfilter button,.tmfilter select,.detbtn{background:#071831;color:#fff}
+ .tmfilter button.on{color:var(--navy)}
+ .mdetails{border-top-color:rgba(201,164,74,.3)}
+ .mdetails .channame{color:var(--gold2)}
+ .note,.tmempty{background:#132e5c;border-color:rgba(201,164,74,.45);color:#f0dfae}
+ table{background:#10294f;border-color:rgba(201,164,74,.28)}
+ td{border-top-color:rgba(201,164,74,.2);color:#eaf0fa}
+ tr:nth-child(even) td{background:#0d2650}
+}
+</style>
+<script>
+(function(){
+ var todayBox=document.getElementById('sched-today'),weekBox=document.getElementById('sched-week');
+ if(!todayBox)return;
+ function cairoToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}}
+ function shiftDate(ds,n){var p=ds.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n));return d.toISOString().slice(0,10);}
+ function compOf(w){
+  if(w.indexOf('🏀')===0)return 'كرة السلة';
+  if(w.indexOf('استاد')===0)return 'الدوري المصري';
+  var c=w.split('—')[0].split('·')[0].trim();
+  return c||'مباريات';
+ }
+ function chanOf(w){
+  var m=w.match(/beIN SPORTS( \d)?|ON Sport|ثمانية \d|أون سبورت/);
+  return m?m[0]:null;
+ }
+ function venueOf(w){
+  var parts=w.split('·').map(function(x){return x.trim();});
+  for(var i=0;i<parts.length;i++){if(parts[i].indexOf('استاد')===0||parts[i].indexOf('صالة')===0)return parts[i];}
+  return null;
+ }
+ var favs=[];try{favs=JSON.parse(localStorage.getItem('tm-fav-teams'))||[];}catch(e){}
+ function saveFavs(){try{localStorage.setItem('tm-fav-teams',JSON.stringify(favs));}catch(e){}}
+ /* collect unique real matches from today+week */
+ var seen={},matches=[];
+ document.querySelectorAll('#sched-today .match[data-kick],#sched-week .match[data-kick]').forEach(function(el){
+  var ts=el.querySelectorAll('.t');if(ts.length<2)return;
+  var key=el.getAttribute('data-kick')+'|'+ts[0].textContent.trim()+'|'+ts[1].textContent.trim();
+  if(seen[key]){el.remove();return;}
+  seen[key]=1;
+  var w=el.querySelector('.w')?el.querySelector('.w').textContent:'';
+  el.setAttribute('data-comp',compOf(w));
+  el.setAttribute('data-home',ts[0].textContent.trim());
+  el.setAttribute('data-away',ts[1].textContent.trim());
+  matches.push(el);
+ });
+ /* stars + details button + channel LTR wrap */
+ matches.forEach(function(el){
+  el.querySelectorAll('.t').forEach(function(t){
+   var name=t.textContent.trim();
+   var b=document.createElement('button');b.type='button';b.className='starbtn'+(favs.indexOf(name)>-1?' fav':'');
+   b.textContent='★';b.title='متابعة '+name;b.setAttribute('aria-label','متابعة '+name);
+   b.setAttribute('data-favteam',name);b.setAttribute('aria-pressed',favs.indexOf(name)>-1?'true':'false');
+   t.appendChild(b);
+  });
+  var wEl=el.querySelector('.w');
+  if(wEl){wEl.innerHTML=wEl.innerHTML.replace(/beIN SPORTS( \d)?|ON Sport/g,function(m){return '<span class="channame" dir="ltr">'+m+'</span>';});}
+  var mid=el.children[1];
+  if(mid){var db=document.createElement('button');db.type='button';db.className='detbtn';db.textContent='التفاصيل';db.setAttribute('data-det','1');mid.appendChild(db);}
+ });
+ /* filter bar */
+ var bar=document.createElement('div');bar.className='tmfilter';
+ var comps=[];matches.forEach(function(el){var c=el.getAttribute('data-comp');if(comps.indexOf(c)<0)comps.push(c);});
+ bar.innerHTML='<button type="button" data-tmday="-1">أمس</button><button type="button" data-tmday="0" class="on">اليوم</button><button type="button" data-tmday="1">غدًا</button><button type="button" data-tmday="week">الأسبوع</button>'
+  +'<button type="button" class="liveonly" data-tmlive="1">● المباشر فقط</button>'
+  +'<select data-tmcomp aria-label="البطولة"><option value="all">كل البطولات</option>'
+  +comps.map(function(c){return '<option value="'+c.replace(/"/g,'&quot;')+'">'+c+'</option>';}).join('')+'</select>';
+ var tools=document.querySelector('.schedtools');
+ if(tools&&tools.parentNode)tools.parentNode.insertBefore(bar,tools);else todayBox.parentNode.insertBefore(bar,todayBox);
+ var state={day:'0',live:false,comp:'all'};
+ function isLive(el){var k=new Date(el.getAttribute('data-kick')).getTime(),now=Date.now();return now>=k&&now<k+115*60000;}
+ function isFav(el){return favs.indexOf(el.getAttribute('data-home'))>-1||favs.indexOf(el.getAttribute('data-away'))>-1;}
+ function render(){
+  var today=cairoToday();
+  var list=matches.filter(function(el){
+   var d=el.getAttribute('data-kick').slice(0,10);
+   if(state.day==='week'){if(d<shiftDate(today,-1))return false;}
+   else if(d!==shiftDate(today,+state.day))return false;
+   if(state.live&&!isLive(el))return false;
+   if(state.comp!=='all'&&el.getAttribute('data-comp')!==state.comp)return false;
+   return true;
+  });
+  list.sort(function(a,b){
+   var f=(isFav(b)?1:0)-(isFav(a)?1:0);if(f)return f;
+   return a.getAttribute('data-kick')<b.getAttribute('data-kick')?-1:1;
+  });
+  todayBox.innerHTML='';todayBox.style.display='';
+  if(weekBox){weekBox.innerHTML='';weekBox.style.display='none';}
+  if(!list.length){
+   var e=document.createElement('div');e.className='tmempty';
+   e.textContent=state.live?'لا مباريات جارية الآن بهذه الاختيارات.':'لا مباريات مسجلة بهذه الاختيارات بعد.';
+   todayBox.appendChild(e);return;
+  }
+  var lastComp=null;
+  list.forEach(function(el){
+   var c=el.getAttribute('data-comp');
+   if(c!==lastComp){lastComp=c;var h=document.createElement('h3');h.className='comphead';h.textContent=c;todayBox.appendChild(h);}
+   todayBox.appendChild(el);
+  });
+ }
+ function syncBar(){
+  document.querySelectorAll('[data-tmday]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tmday')===state.day);});
+  document.querySelectorAll('[data-tmlive]').forEach(function(b){b.classList.toggle('on',state.live);});
+  document.querySelectorAll('[data-tmcomp]').forEach(function(sel){sel.value=state.comp;});
+ }
+ document.addEventListener('click',function(ev){
+  var t=ev.target;
+  var star=t.closest?t.closest('[data-favteam]'):null;
+  if(star){ev.stopPropagation();ev.preventDefault();
+   var name=star.getAttribute('data-favteam'),i=favs.indexOf(name);
+   if(i>-1)favs.splice(i,1);else favs.push(name);
+   saveFavs();
+   document.querySelectorAll('[data-favteam]').forEach(function(b){
+    var on=favs.indexOf(b.getAttribute('data-favteam'))>-1;
+    b.classList.toggle('fav',on);b.setAttribute('aria-pressed',on?'true':'false');});
+   render();return;}
+  var det=t.closest?t.closest('[data-det]'):null;
+  if(det){ev.stopPropagation();ev.preventDefault();
+   var el=det.closest('.match'),old=el.querySelector('.mdetails');
+   if(old){old.remove();return;}
+   var w=el.querySelector('.w')?el.querySelector('.w').textContent:'';
+   var chan=chanOf(w),venue=venueOf(w);
+   var kick=new Date(el.getAttribute('data-kick'));
+   var time=kick.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});
+   var d=document.createElement('div');d.className='mdetails';
+   d.innerHTML='📺 القناة الناقلة: '+(chan?'<span class="channame" dir="ltr">'+chan+'</span>':'لم يُعلن ناقل تلفزيوني بعد')
+    +(venue?'<br>🏟 الملعب: '+venue:'')
+    +'<br>🕐 الموعد: '+time+' بتوقيت القاهرة'
+    +'<br>اضغط المباراة نفسها لفتح البث الكتابي اللحظي هنا.';
+   var evs=el.getAttribute('data-events');
+   if(evs){d.innerHTML+='<br><b>أبرز الأحداث والمسجلون:</b><br>'+evs.split('|').slice(1,6).join('<br>');}
+   el.appendChild(d);return;}
+  var day=t.closest?t.closest('[data-tmday]'):null;
+  if(day){state.day=day.getAttribute('data-tmday');syncBar();render();return;}
+  var lv=t.closest?t.closest('[data-tmlive]'):null;
+  if(lv){state.live=!state.live;syncBar();render();return;}
+ });
+ document.addEventListener('change',function(ev){
+  if(ev.target.hasAttribute&&ev.target.hasAttribute('data-tmcomp')){state.comp=ev.target.value;syncBar();render();}
+ });
+ render();
+ setInterval(function(){if(state.live)render();},60000);
 })();
 </script>
 </body></html>
