@@ -1216,7 +1216,7 @@ route();
 })();
 </script>
 <script>/* TM sport instant update check */
-var TM_VER="2027-01-02T16:16+02:00";
+var TM_VER="2027-01-02T16:22+02:00";
 setInterval(function(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  if(d&&d.v&&d.v!==TM_VER&&!document.getElementById('tmupd')){
   var b=document.createElement('button');b.id='tmupd';b.textContent='في أخبار جديدة — دوس للتحديث لحظيًا';
@@ -1400,7 +1400,7 @@ nav.tabs button{flex:0 0 auto}
 
 <!-- tm-ideas-v1: match filters, competition groups, favourite teams, compact details, dark mode -->
 <style>
-.schedtools{display:none}
+.schedtools,.dayfilter{display:none}
 .tmfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 .tmfilter button{border:1.5px solid var(--gold);background:#fff;color:var(--navy);font:inherit;font-weight:900;border-radius:999px;padding:7px 18px;cursor:pointer;font-size:14px}
 .tmfilter button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy)}
@@ -1517,12 +1517,18 @@ nav.tabs button{flex:0 0 auto}
    if(state.comp!=='all'&&el.getAttribute('data-comp')!==state.comp)return false;
    return true;
   });
+  var compOrder=[];
+  list.slice().sort(function(a,b){return a.getAttribute('data-kick')<b.getAttribute('data-kick')?-1:1;})
+   .forEach(function(el){var c=el.getAttribute('data-comp');if(compOrder.indexOf(c)<0)compOrder.push(c);});
   list.sort(function(a,b){
+   var co=compOrder.indexOf(a.getAttribute('data-comp'))-compOrder.indexOf(b.getAttribute('data-comp'));
+   if(co)return co;
    var f=(isFav(b)?1:0)-(isFav(a)?1:0);if(f)return f;
    return a.getAttribute('data-kick')<b.getAttribute('data-kick')?-1:1;
   });
   todayBox.innerHTML='';todayBox.style.display='';
-  if(weekBox){weekBox.innerHTML='';weekBox.style.display='none';}
+  if(weekBox){weekBox.innerHTML='';weekBox.style.display='none';
+   matches.forEach(function(el){if(list.indexOf(el)<0)weekBox.appendChild(el);});}
   if(!list.length){
    var e=document.createElement('div');e.className='tmempty';
    e.textContent=state.live?'لا مباريات جارية الآن بهذه الاختيارات.':'لا مباريات مسجلة بهذه الاختيارات بعد.';
@@ -1577,6 +1583,253 @@ nav.tabs button{flex:0 0 auto}
  });
  render();
  setInterval(function(){if(state.live)render();},60000);
+})();
+</script>
+
+<!-- tm-yk-v2: Yallakora-style presentation, TM identity -->
+<style>
+body{background:#eef1f6;padding-bottom:52px}
+.wrap{max-width:1180px;margin:0 auto;border-radius:0;box-shadow:none;border:0;background:#f4f6fa}
+.topbar{display:none}
+.site-head{background:linear-gradient(90deg,var(--navy),#0e2f68);box-shadow:0 2px 10px rgba(11,35,79,.35)}
+.site-head header{background:transparent;padding:6px 14px;gap:10px;align-items:center;flex-wrap:nowrap;position:relative;min-height:56px}
+.site-head .brand{margin:0 auto;gap:8px}
+.site-head .brand img.shield{height:44px}
+.site-head .wordmark .tm{font-size:24px;color:#fff}
+.site-head .wordmark .tm b{color:#fff}.site-head .wordmark .tm em{color:var(--gold2)}
+.site-head .wordmark .tm span{color:#fff;font-size:19px}
+.site-head .wordmark small{display:none}
+.site-head .search{display:none;position:absolute;top:100%;right:0;left:0;max-width:none;margin:0;border-radius:0;background:#fff;padding:8px 12px;box-shadow:0 10px 20px rgba(11,35,79,.25);z-index:5}
+.site-head .search.open{display:flex}
+.site-head .livebox{margin:0;gap:6px}
+.site-head .bell{display:none}
+.site-head .live{padding:5px 10px;font-size:11px;border-radius:8px}
+#burgerBtn{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:4px 8px;line-height:1}
+#searchToggle{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:4px 8px;line-height:1}
+nav.tabs{background:rgba(255,255,255,.06);border-top:1px solid rgba(201,164,74,.45);padding:4px 10px;justify-content:flex-start}
+nav.tabs button{font-size:14px;padding:6px 12px;border-radius:6px}
+nav.tabs button[data-cat="week"],nav.tabs button[data-cat="arab-leagues"],nav.tabs button[data-cat="caf"],nav.tabs button[data-cat="world-leagues"],nav.tabs button[data-cat="basketball"],nav.tabs button[data-cat="handball"],nav.tabs button[data-cat="volleyball"]{display:none}
+.ticker{display:none}
+main{padding:12px 12px 8px}
+/* match rail */
+#matchRail{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+#matchRail .railTabs{display:flex}
+#matchRail .railTabs button{flex:1;background:#fff;border:0;border-inline-end:1px solid var(--line);font:inherit;font-weight:800;color:var(--navy);padding:10px 4px;cursor:pointer;font-size:14px}
+#matchRail .railTabs button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy)}
+#matchRail .railBody{position:relative;display:flex;align-items:stretch}
+#matchRail .arrow{flex:none;width:38px;border:0;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;font-size:24px;cursor:pointer}
+#matchRail .arrow:disabled{opacity:.35}
+#railCard{flex:1;text-align:center;padding:12px 8px 10px;cursor:pointer;min-width:0}
+#railCard .rcomp{color:var(--gold);font-weight:900;font-size:13px}
+#railCard .rteams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:6px}
+#railCard .rteam{font-weight:900;color:var(--navy);font-size:16px}
+#railCard .rcrest{width:44px;height:44px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(145deg,var(--navy2),var(--navy));border:2px solid var(--gold);font-size:17px}
+#railCard .rscore{font-size:30px;font-weight:900;color:var(--navy);direction:ltr}
+#railCard .rlive{display:inline-block;border:1.5px solid #1d8a4e;color:#1d8a4e;border-radius:5px;padding:1px 14px;font-weight:900;font-size:13px;margin-top:2px}
+#railCard .rlive.done{border-color:var(--muted);color:var(--muted)}
+#railCard .rlive.soon{border-color:var(--gold);color:#9a7a24}
+#railCard .rtime{color:var(--muted);font-weight:800;font-size:13px;margin-top:3px}
+#railCard .rchan{color:var(--muted);font-weight:700;font-size:12px}
+#railCard .rchan .channame{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+/* hero + headline list */
+.hero{display:grid;grid-template-columns:1.9fr 1fr;gap:14px;align-items:start}
+.hero-main{position:relative;border-radius:8px;overflow:hidden;background:var(--navy);cursor:pointer}
+.hero-main .ph{height:380px}
+.hero-main .ph img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.hero-main .bd{position:absolute;right:0;left:0;bottom:0;padding:44px 18px 14px;background:linear-gradient(180deg,transparent,rgba(11,35,79,.94));color:#fff}
+.hero-main .bd h3{color:#fff;font-size:26px;line-height:1.45}
+.hero-main .bd p,.hero-main .bd .meta{display:none}
+.hero-main .badge{position:absolute;top:12px;inset-inline-start:12px;z-index:2}
+.hero-list{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.hero-list .story{display:block;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.hero-list .story:last-child{border-bottom:0}
+.hero-list .ph{display:none}
+.hero-list .bd{padding:0}
+.hero-list .bd p,.hero-list .bd .meta{display:none}
+.hero-list .bd h3{font-size:15.5px;line-height:1.55;color:var(--navy)}
+.hero-list .catlab{display:block;color:#9a7a24;font-size:12px;font-weight:900;margin-bottom:2px}
+/* section headers */
+h2.sec{background:#e8ecf3;border-inline-start:5px solid var(--navy);margin:26px 0 12px;padding:8px 12px;font-size:20px;color:var(--navy);border-radius:4px}
+h2.sec:before{display:none}
+h2.sec .more{margin-inline-start:auto;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;border-radius:5px;padding:6px 16px;font-size:13px;font-weight:900}
+/* news grid desktop */
+.grid{grid-template-columns:repeat(4,1fr);gap:14px}
+.grid .card{border-radius:6px;box-shadow:none}
+.grid .card .ph{height:150px}
+.grid .card .ph .badge{bottom:auto;top:8px;inset-inline-start:8px;font-size:11px;padding:3px 10px}
+.grid .card .bd{padding:12px 12px 10px}
+.grid .card h3{font-size:15.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid .card p{display:none}
+.grid .card .meta{font-size:12px;margin-top:8px}
+/* matches */
+.hotgrid{display:none}
+.match{border-radius:6px;box-shadow:none}
+.fullbtn{display:block;width:100%;text-align:center;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;border:0;font:inherit;font-weight:900;font-size:16px;padding:12px;border-radius:6px;cursor:pointer;margin:10px 0}
+/* video mosaic + reels carousel */
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.reel{border-radius:8px}
+.reel:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;min-height:320px}
+
+.hero-main .ph .badge{height:auto;bottom:auto;top:12px;line-height:1.4;white-space:nowrap}
+.grid .card .ph .badge{white-space:nowrap}
+.hero-main .readmore,.hero-list .readmore,.grid .card .readmore{display:none}
+.hero-list .story{border-radius:0;box-shadow:none;border:0;border-bottom:1px solid var(--line)}
+#matchRail .railBody{max-width:760px;margin:0 auto}
+#matchRail .railTabs button{white-space:nowrap}
+.site-head .wordmark .tm{white-space:nowrap}
+@media(max-width:900px){
+ .site-head .brand img.shield{height:38px}
+ .site-head .wordmark .tm{font-size:19px}
+ .site-head .wordmark .tm span{font-size:15px}
+ .site-head .live{font-size:10px;padding:5px 8px;white-space:nowrap}
+ #matchRail .railTabs button{font-size:12.5px;padding:9px 2px}
+}
+/* bottom breaking bar */
+#breakBar{position:fixed;right:0;left:0;bottom:0;z-index:1100;background:linear-gradient(90deg,var(--navy),#0e2f68);color:#fff;display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:2px solid var(--gold)}
+#breakBar .btitle{flex:1;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+#breakBar button{background:rgba(255,255,255,.12);border:1px solid rgba(201,164,74,.6);color:#fff;border-radius:6px;width:34px;height:32px;cursor:pointer;font-size:15px;flex:none}
+#breakBar .blab{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);font-weight:900;border-radius:5px;padding:3px 10px;font-size:12px;flex:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .hero-main .ph{height:240px}
+ .hero-main .bd h3{font-size:20px}
+ .grid{grid-template-columns:1fr;gap:10px}
+ .grid .card{display:flex;flex-direction:row}
+ .grid .card .ph{flex:none;width:34%;height:auto;min-height:104px}
+ .grid .card .ph img{position:absolute;inset:0}
+ .grid .card .ph{position:relative}
+ .grid .card .bd{flex:1;padding:10px 12px}
+ .grid .card h3{-webkit-line-clamp:3;font-size:15px}
+ .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+ .reel{flex:none;width:150px;aspect-ratio:9/16;scroll-snap-align:start}
+ .reel:first-child{width:150px;min-height:0;aspect-ratio:9/16}
+ nav.tabs button{font-size:13px;padding:6px 10px}
+ #railCard .rteam{font-size:14px}
+ #railCard .rscore{font-size:26px}
+}
+@media(prefers-color-scheme:dark){
+ body{background:#071831}
+ .wrap{background:#0d2650}
+ #matchRail,.hero-list{background:#10294f;border-color:rgba(201,164,74,.28)}
+ #matchRail .railTabs button{background:#10294f;color:#fff;border-inline-end-color:rgba(201,164,74,.25)}
+ #matchRail .railTabs button.on{color:var(--navy)}
+ #railCard .rteam,#railCard .rscore{color:#fff}
+ .hero-list .story{border-bottom-color:rgba(201,164,74,.2)}
+ .hero-list .bd h3{color:#fff}
+ h2.sec{background:#10294f;color:#fff}
+}
+</style>
+<script>
+(function(){
+ /* header: burger right, logo centre, search left */
+ var header=document.querySelector('.site-head header');
+ var burger=document.getElementById('burgerBtn');
+ if(header&&burger){burger.textContent='☰';header.insertBefore(burger,header.firstChild);}
+ var search=document.querySelector('.site-head .search');
+ var st=document.createElement('button');st.id='searchToggle';st.type='button';st.textContent='⌕';st.setAttribute('aria-label','بحث');
+ if(header)header.appendChild(st);
+ st.addEventListener('click',function(){if(search){search.classList.toggle('open');var i=search.querySelector('input');if(i&&search.classList.contains('open'))i.focus();}});
+ /* hero restructure */
+ var hero=document.querySelector('.hero'),grid=document.getElementById('newsGrid');
+ if(hero){
+  var cards=[].slice.call(hero.querySelectorAll(':scope > .card.story'));
+  var oldMain=hero.querySelector(':scope > .main-story'),oldSide=hero.querySelector(':scope > .side');
+  if(cards.length){
+   var main=cards[0];main.classList.add('hero-main');
+   var list=document.createElement('div');list.className='hero-list';
+   cards.slice(1,7).forEach(function(c){
+    var bd=c.querySelector('.bd');
+    if(bd&&!bd.querySelector('.catlab')){
+     var badge=c.querySelector('.badge');
+     var lab=document.createElement('span');lab.className='catlab';
+     lab.textContent=badge?badge.textContent:'أخبار';
+     bd.insertBefore(lab,bd.firstChild);
+    }
+    list.appendChild(c);
+   });
+   if(grid)cards.slice(7).forEach(function(c){grid.insertBefore(c,grid.firstChild);});
+   hero.innerHTML='';hero.appendChild(main);hero.appendChild(list);
+  }
+  if(oldMain)oldMain.remove();if(oldSide)oldSide.remove();
+ }
+ /* match rail */
+ function cairoToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}}
+ function shift(ds,n){var p=ds.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n)).toISOString().slice(0,10);}
+ var seen={},all=[];
+ document.querySelectorAll('#sched-today .match[data-kick],#sched-week .match[data-kick]').forEach(function(el){
+  var ts=el.querySelectorAll('.t');if(ts.length<2)return;
+  var key=el.getAttribute('data-kick')+'|'+ts[0].textContent.replace('★','').trim();
+  if(seen[key])return;seen[key]=1;all.push(el);
+ });
+ var rail=document.createElement('div');rail.id='matchRail';
+ rail.innerHTML='<div class="railTabs"><button type="button" data-railday="-1">أمس</button><button type="button" data-railday="0" class="on">اليوم</button><button type="button" data-railday="1">غدًا</button><button type="button" data-railday="all">جميع المباريات</button></div>'
+  +'<div class="railBody"><button type="button" class="arrow" data-railnav="1" aria-label="التالي">‹</button><div id="railCard"></div><button type="button" class="arrow" data-railnav="-1" aria-label="السابق">›</button></div>';
+ var ticker=document.querySelector('.ticker');
+ if(ticker&&ticker.parentNode)ticker.parentNode.insertBefore(rail,ticker.nextSibling);
+ var rstate={day:'0',idx:0};
+ function railList(){
+  var today=cairoToday();
+  return all.filter(function(el){
+   var d=el.getAttribute('data-kick').slice(0,10);
+   return rstate.day==='all'?d>=shift(today,-1):d===shift(today,+rstate.day);
+  }).sort(function(a,b){return a.getAttribute('data-kick')<b.getAttribute('data-kick')?-1:1;});
+ }
+ function renderRail(){
+  var list=railList(),card=document.getElementById('railCard');
+  if(rstate.idx>=list.length)rstate.idx=0;if(rstate.idx<0)rstate.idx=Math.max(0,list.length-1);
+  document.querySelectorAll('[data-railday]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-railday')===rstate.day);});
+  if(!list.length){card.innerHTML='<div class="rcomp">لا مباريات مسجلة في هذا اليوم بعد</div>';card.onclick=null;return;}
+  var el=list[rstate.idx],ts=el.querySelectorAll('.t');
+  var home=ts[0].textContent.replace('★','').trim(),away=ts[1].textContent.replace('★','').trim();
+  var w=el.querySelector('.w')?el.querySelector('.w').textContent:'';
+  var comp=el.getAttribute('data-comp')||w.split('—')[0].split('·')[0].trim();
+  var score=el.querySelector('.s')?el.querySelector('.s').textContent.trim():'';
+  var kick=new Date(el.getAttribute('data-kick')),now=Date.now();
+  var live=now>=kick.getTime()&&now<kick.getTime()+115*60000;
+  var done=now>=kick.getTime()+115*60000;
+  var chan=(w.match(/beIN SPORTS( \d)?|ON Sport|ثمانية \d|أون سبورت/)||[null])[0];
+  var time=kick.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});
+  card.innerHTML='<div class="rcomp">'+comp+'</div>'
+   +'<div class="rteams"><div><div class="rcrest">'+home.charAt(0)+'</div><div class="rteam">'+home+'</div></div>'
+   +'<div><div class="rscore">'+score+'</div><span class="rlive '+(live?'':done?'done':'soon')+'">'+(live?'مباشر':done?'انتهت':'لم تبدأ')+'</span><div class="rtime">'+time+'</div></div>'
+   +'<div><div class="rcrest">'+away.charAt(0)+'</div><div class="rteam">'+away+'</div></div></div>'
+   +'<div class="rchan">📺 '+(chan?'<span class="channame" dir="ltr">'+chan+'</span>':'لم يُعلن ناقل تلفزيوني بعد')+' · '+(rstate.idx+1)+' من '+list.length+'</div>';
+  card.onclick=function(){el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){el.click();},450);};
+ }
+ document.addEventListener('click',function(ev){
+  var d=ev.target.closest?ev.target.closest('[data-railday]'):null;
+  if(d){rstate.day=d.getAttribute('data-railday');rstate.idx=0;renderRail();return;}
+  var n=ev.target.closest?ev.target.closest('[data-railnav]'):null;
+  if(n){rstate.idx+=+n.getAttribute('data-railnav');renderRail();}
+ });
+ renderRail();setInterval(renderRail,60000);
+ /* full-width buttons under match centre */
+ var centre=document.getElementById('sched-today');
+ if(centre){
+  var b1=document.createElement('button');b1.type='button';b1.className='fullbtn';b1.textContent='كل المباريات ←';
+  b1.onclick=function(){var t=document.querySelector('[data-tmday="week"]');if(t)t.click();centre.scrollIntoView({behavior:'smooth'});};
+  centre.parentNode.insertBefore(b1,centre.nextSibling);
+ }
+ /* hide placeholder standings table (no real data yet) */
+ document.querySelectorAll('table').forEach(function(tb){
+  if(tb.textContent.indexOf('—')>-1&&tb.textContent.indexOf('الفريق')>-1)tb.style.display='none';
+ });
+ /* bottom breaking bar from ticker */
+ var links=[].slice.call(document.querySelectorAll('.ticker .track a'));
+ if(links.length){
+  var bar=document.createElement('div');bar.id='breakBar';
+  bar.innerHTML='<span class="blab">عاجل</span><a class="btitle" href="#"></a><button type="button" data-bnav="-1" aria-label="السابق">∧</button><button type="button" data-bnav="1" aria-label="التالي">∨</button><button type="button" data-bclose="1" aria-label="إغلاق">✕</button>';
+  document.body.appendChild(bar);
+  var bi=0,title=bar.querySelector('.btitle');
+  function showB(){title.textContent=links[bi].textContent;title.href=links[bi].getAttribute('href');}
+  showB();
+  var btimer=setInterval(function(){bi=(bi+1)%links.length;showB();},6000);
+  bar.addEventListener('click',function(ev){
+   var n=ev.target.closest?ev.target.closest('[data-bnav]'):null;
+   if(n){bi=(bi+ +n.getAttribute('data-bnav')+links.length)%links.length;showB();return;}
+   if(ev.target.closest&&ev.target.closest('[data-bclose]')){bar.remove();document.body.style.paddingBottom='0';clearInterval(btimer);}
+  });
+ }
 })();
 </script>
 </body></html>
